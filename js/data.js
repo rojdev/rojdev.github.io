@@ -34,12 +34,15 @@ window.ROJDEV_DATA = {
         ready: "ARQUITECTURA LISTA PARA DESPLIEGUE"
       },
       hero: {
-        badge: "DESARROLLADOR DE SOFTWARE · ACTUALMENTE DESARROLLADOR ODOO",
+        badge: "SOFTWARE & ODOO DEVELOPER (v16–v19) · BACKEND & INFRAESTRUCTURA",
+        identityMeta: "@rojdev · Venezuela (UTC-4) · Disponible para proyectos y roles remotos",
         kicker: "ARQUITECTURA BACKEND · ODOO ERP (v16–v19) · INFRAESTRUCTURA UBUNTU SERVER",
         titleLine1: "MARCOS",
         titleLine2: "MARTÍNEZ",
-        titleItalic: "Sistemas que escalan bajo presión.",
-        description: "Desarrollador de Software enfocado en construir el núcleo operativo de las empresas: desde hipervisores Bare-Metal en Proxmox y despliegues en Ubuntu Server con Docker, hasta microservicios de alto rendimiento en Laravel/Node.js/Bun y desarrollo corporativo en Odoo ERP (v16 a v19).",
+        titleItalic: "Sistemas críticos que escalan bajo presión.",
+        description: "Diseño, construyo y opero software de principio a fin: desde servidores Proxmox y clústeres Docker en Ubuntu Server hasta módulos empresariales Odoo ERP (v16–v19) y backends de alto rendimiento en Laravel, Bun/Hono y Python.",
+        proofTech: "Para equipos de ingeniería: Clean Architecture (DDD), migraciones complejas sin regresiones y autonomía real en producción.",
+        proofClient: "Para empresas y clientes: un solo perfil capaz de levantar tu infraestructura, integrar facturación fiscal y entregar sistemas listos para operar.",
         ctaPrimary: "Explorar Trayectoria",
         ctaSecondary: "Arquitectura & Proyectos",
         ctaTerminal: "Consola Interactiva",
@@ -60,7 +63,7 @@ window.ROJDEV_DATA = {
         terminal: {
           title: "marcos@rojdev-ubuntu: ~/production-cluster",
           hint: "Escribe 'help' o haz clic en un comando rápido:",
-          placeholder: "Escribe un comando (help, whoami, experience, projects, odoo, portuguesa, stack, contact)..."
+          placeholder: "Escribe un comando (ej. help, whoami, odoo, projects)..."
         }
       },
       marquee: [
@@ -124,6 +127,7 @@ window.ROJDEV_DATA = {
         stackLabel: "TECNOLOGÍAS CLAVE",
         deliverablesLabel: "HITOS & ENTREGABLES",
         blueprintLabel: "ESQUEMA DE ARQUITECTURA EN ESTE ROL",
+        totalLabel: "/ 05 ETAPAS CLAVE",
         jobs: [
           {
             id: "corpoeureka",
@@ -173,8 +177,31 @@ window.ROJDEV_DATA = {
             }
           },
           {
-            id: "acica",
+            id: "compuplaza",
             index: "03",
+            role: "Infraestructura Linux & Despliegue en Producción",
+            company: "CompuPlaza Online (compuplazaonline.com)",
+            location: "Venezuela · Remoto",
+            period: "Enero 2026",
+            status: "DESPLIEGUE EN PRODUCCIÓN & DEVOPS",
+            impactScore: "95%",
+            impactText: "Puesta en producción LAMP en Ubuntu 24.04 LTS, solución de Error 503 y HTTPS con Certbot.",
+            summary: "Aprovisionamiento de servidor VPS en Ubuntu 24.04 LTS y despliegue en producción de la plataforma e-commerce en Laravel (compuplazaonline.com): configuración del stack LAMP (Apache 2.4, PHP 8.3 y MariaDB), corrección definitiva de errores 503 mediante VirtualHosts limpios, endurecimiento de permisos y firewall UFW, DNS y certificados SSL/TLS.",
+            bullets: [
+              "Aprovisioné el servidor VPS desde cero sobre Ubuntu 24.04 LTS con stack LAMP completo: Apache 2.4, MariaDB, Composer global y PHP 8.3 con drivers críticos (`php-mysql`, `php-sqlite3`, `php-gd`, `php-xml`, `php-curl`, `php-mbstring`, `php-zip`, `php-bcmath`).",
+              "Diagnostiqué y resolví errores HTTP 503 migrando Apache de `mpm_event` a `mpm_prefork` + `mod_php` (`php8.3`) y `mod_rewrite`, sirviendo directamente `/var/www/compuplaza/public` en los VirtualHosts (puerto 80 y 443) sin conflictos de proxy inverso.",
+              "Desplegué Laravel en modo producción (`composer install --optimize-autoloader --no-dev`, `.env` productivo, `key:generate`, migraciones y caché de config/rutas/vistas) asignando propiedad `www-data` y permisos `775` sobre `storage/` y `bootstrap/cache/`.",
+              "Configuré registros DNS (A y CNAME para `compuplazaonline.com`), firewall UFW (SSH 22, HTTP 80, HTTPS 443) y certificados SSL/TLS con Certbot (Let's Encrypt) más redirección HTTP → HTTPS, entregando documentación operativa para mantenimiento y replicación."
+            ],
+            tech: ["Ubuntu 24.04 LTS", "Apache 2.4 (mpm_prefork)", "PHP 8.3", "Laravel", "MariaDB / MySQL", "Composer", "Certbot / Let's Encrypt", "UFW Firewall", "DNS (A / CNAME)", "Linux SysAdmin"],
+            blueprint: {
+              title: "Infraestructura VPS & Stack LAMP de Producción (compuplazaonline.com)",
+              nodes: ["DNS + HTTPS (Let's Encrypt)", "UFW Firewall + Apache 2.4", "PHP 8.3 (mpm_prefork) + Laravel", "MariaDB + www-data Hardening"]
+            }
+          },
+          {
+            id: "acica",
+            index: "04",
             role: "Coordinador TI & Desarrollador Full Stack / Backend",
             company: "ACICA (Grupo ACICA · Tedoin · Sutecon)",
             location: "Venezuela",
@@ -197,7 +224,7 @@ window.ROJDEV_DATA = {
           },
           {
             id: "alcaldia-paez",
-            index: "04",
+            index: "05",
             role: "Desarrollador de Software & Administrador de Sistemas",
             company: "Alcaldía del Municipio Páez",
             location: "Portuguesa, Venezuela",
@@ -237,7 +264,7 @@ window.ROJDEV_DATA = {
         titleItalic: "Proyectos & Open Source.",
         subtitle: "Acceso a los sistemas empresariales, contribuciones Open Source (Portuguesa Unida, SOS Venezuela), microservicios y herramientas construidas en mi carrera. Haz clic en cualquier tarjeta para abrir su plano técnico.",
         filters: {
-          all: "Todos los Sistemas (11)",
+          all: "Todos los Sistemas (12)",
           enterprise: "Full Stack & ERP",
           opensource: "Open Source & Impacto",
           backend: "Backend & Bots",
@@ -342,12 +369,15 @@ window.ROJDEV_DATA = {
         ready: "ARCHITECTURE READY FOR DEPLOYMENT"
       },
       hero: {
-        badge: "SOFTWARE DEVELOPER · CURRENTLY ODOO DEVELOPER",
+        badge: "SOFTWARE & ODOO DEVELOPER (v16–v19) · BACKEND & INFRASTRUCTURE",
+        identityMeta: "@rojdev · Venezuela (UTC-4) · Open to remote roles & consulting",
         kicker: "BACKEND ARCHITECTURE · ODOO ERP (v16–v19) · UBUNTU SERVER INFRASTRUCTURE",
         titleLine1: "MARCOS",
         titleLine2: "MARTÍNEZ",
-        titleItalic: "Systems engineered to scale under pressure.",
-        description: "Software Developer building the operational core of modern enterprises: from bare-metal Proxmox hypervisors and Ubuntu Server Docker clusters to high-throughput Laravel/Node.js/Bun microservices and enterprise Odoo ERP modules (v16 through v19).",
+        titleItalic: "Mission-critical systems built to scale under pressure.",
+        description: "I architect, build, and operate software end to end—from bare-metal Proxmox and Docker clusters on Ubuntu Server to enterprise Odoo ERP (v16–v19) modules and high-throughput backends in Laravel, Bun/Hono, and Python.",
+        proofTech: "For engineering teams: Clean Architecture (DDD), zero-regression ERP migrations, and full production ownership.",
+        proofClient: "For businesses & clients: one engineer able to harden your servers, integrate fiscal APIs, and ship reliable systems fast.",
         ctaPrimary: "Explore Track Record",
         ctaSecondary: "Architecture & Works",
         ctaTerminal: "Interactive CLI",
@@ -368,7 +398,7 @@ window.ROJDEV_DATA = {
         terminal: {
           title: "marcos@rojdev-ubuntu: ~/production-cluster",
           hint: "Type 'help' or click a quick command chip:",
-          placeholder: "Type a command (help, whoami, experience, projects, odoo, portuguesa, stack, contact)..."
+          placeholder: "Type a command (e.g. help, whoami, odoo, projects)..."
         }
       },
       marquee: [
@@ -432,6 +462,7 @@ window.ROJDEV_DATA = {
         stackLabel: "CORE TECHNOLOGIES",
         deliverablesLabel: "KEY MILESTONES",
         blueprintLabel: "SYSTEM ARCHITECTURE IN THIS ROLE",
+        totalLabel: "/ 05 KEY STAGES",
         jobs: [
           {
             id: "corpoeureka",
@@ -481,8 +512,31 @@ window.ROJDEV_DATA = {
             }
           },
           {
-            id: "acica",
+            id: "compuplaza",
             index: "03",
+            role: "Linux Infrastructure & Production Deployment",
+            company: "CompuPlaza Online (compuplazaonline.com)",
+            location: "Venezuela · Remote",
+            period: "January 2026",
+            status: "PRODUCTION DEPLOYMENT & DEVOPS",
+            impactScore: "95%",
+            impactText: "Production LAMP rollout on Ubuntu 24.04 LTS, HTTP 503 resolution & Certbot HTTPS.",
+            summary: "End-to-end VPS provisioning on Ubuntu 24.04 LTS and production deployment of the CompuPlaza Online Laravel e-commerce platform (compuplazaonline.com): LAMP stack engineering (Apache 2.4, PHP 8.3, MariaDB), VirtualHost overhaul eliminating 503 errors, filesystem and UFW firewall hardening, DNS routing, and automated TLS.",
+            bullets: [
+              "Provisioned a fresh Ubuntu 24.04 LTS VPS with a production LAMP stack: Apache 2.4, MariaDB, global Composer, and PHP 8.3 with required extensions (`php-mysql`, `php-sqlite3`, `php-gd`, `php-xml`, `php-curl`, `php-mbstring`, `php-zip`, `php-bcmath`).",
+              "Diagnosed and permanently resolved HTTP 503 conflicts by migrating Apache from `mpm_event` to `mpm_prefork` + `mod_php` (`php8.3`) and `mod_rewrite`, serving `/var/www/compuplaza/public` directly across port 80/443 VirtualHosts without legacy reverse-proxy issues.",
+              "Executed production Laravel deployment (`composer install --optimize-autoloader --no-dev`, production `.env`, `key:generate`, migrations, and config/route/view caching) with hardened `www-data` ownership and `775` permissions on `storage/` and `bootstrap/cache/`.",
+              "Configured DNS records (A and CNAME for `compuplazaonline.com`), UFW firewall rules (SSH 22, HTTP 80, HTTPS 443), and automated Certbot (Let's Encrypt) SSL/TLS certificates with HTTP → HTTPS redirection, delivering complete operational runbooks."
+            ],
+            tech: ["Ubuntu 24.04 LTS", "Apache 2.4 (mpm_prefork)", "PHP 8.3", "Laravel", "MariaDB / MySQL", "Composer", "Certbot / Let's Encrypt", "UFW Firewall", "DNS (A / CNAME)", "Linux SysAdmin"],
+            blueprint: {
+              title: "VPS Infrastructure & Production LAMP Stack (compuplazaonline.com)",
+              nodes: ["DNS + HTTPS (Let's Encrypt)", "UFW Firewall + Apache 2.4", "PHP 8.3 (mpm_prefork) + Laravel", "MariaDB + www-data Hardening"]
+            }
+          },
+          {
+            id: "acica",
+            index: "04",
             role: "IT Coordinator & Full Stack / Backend Developer",
             company: "ACICA (ACICA Group · Tedoin · Sutecon)",
             location: "Venezuela",
@@ -505,7 +559,7 @@ window.ROJDEV_DATA = {
           },
           {
             id: "alcaldia-paez",
-            index: "04",
+            index: "05",
             role: "Software Developer & Systems Administrator",
             company: "Alcaldía del Municipio Páez",
             location: "Portuguesa, Venezuela",
@@ -545,7 +599,7 @@ window.ROJDEV_DATA = {
         titleItalic: "Projects & Open Source.",
         subtitle: "Explore the enterprise platforms, Open Source contributions (Portuguesa Unida, SOS Venezuela), microservices, and developer tools built throughout my career. Click any card to inspect its technical blueprint.",
         filters: {
-          all: "All Systems (11)",
+          all: "All Systems (12)",
           enterprise: "Full Stack & ERP",
           opensource: "Open Source & Impact",
           backend: "Backend & Bots",
@@ -1040,6 +1094,43 @@ window.ROJDEV_DATA = {
           "Automated credit risk scoring algorithm (`riskAnalyzer.ts`) driving dynamic visual risk badges (`RiskBadge`).",
           "Interactive installment amortization table breaking down principal, interest, and remaining balance per period.",
           "Deployed live on Vercel with responsive modern UI components."
+        ]
+      }
+    },
+    {
+      id: "compuplaza-deploy",
+      code: "SYS_12",
+      featured: false,
+      isPrivate: true,
+      category: "devops",
+      year: "2026",
+      accent: "#ff3b1d",
+      repoUrl: null,
+      liveUrl: "https://compuplazaonline.com",
+      tech: ["Ubuntu 24.04 LTS", "Apache 2.4", "PHP 8.3 (mpm_prefork)", "Laravel", "MariaDB", "Certbot TLS", "UFW Firewall", "DNS"],
+      diagram: ["DNS + Certbot HTTPS", "UFW + Apache VirtualHost", "PHP 8.3 + Laravel Public", "MariaDB + Storage ACL"],
+      es: {
+        title: "CompuPlaza Online · Despliegue LAMP en Producción",
+        type: "Infraestructura VPS & Despliegue Laravel (Privado)",
+        tagline: "Puesta en producción sobre Ubuntu 24.04 LTS, resolución de Error 503 en Apache y SSL automatizado para compuplazaonline.com.",
+        description: "Aprovisionamiento integral de servidor VPS en Ubuntu 24.04 LTS y despliegue productivo de la tienda CompuPlaza Online en Laravel. Incluyó la migración de Apache a `mpm_prefork` con `mod_php` PHP 8.3, corrección de VirtualHosts SSL sin proxy inverso, firewall UFW, DNS y documentación técnica de replicación.",
+        highlights: [
+          "Stack LAMP productivo en Ubuntu 24.04 LTS con Apache 2.4, MariaDB, Composer y suite completa de extensiones PHP 8.3.",
+          "Eliminación definitiva del Error 503 reemplazando `mpm_event` y proxy inverso heredado por `mpm_prefork` + `mod_php` directo a `/public`.",
+          "Endurecimiento de permisos (`www-data`, `775` en `storage/` y `bootstrap/cache/`), firewall UFW (22/80/443) y cachés de Laravel optimizados.",
+          "Certificados HTTPS con Certbot (Let's Encrypt), redirección automática desde HTTP y guía reproducible de mantenimiento."
+        ]
+      },
+      en: {
+        title: "CompuPlaza Online · Production LAMP Deployment",
+        type: "VPS Infrastructure & Laravel Rollout (Private)",
+        tagline: "Ubuntu 24.04 LTS production rollout, Apache 503 error resolution, and automated SSL for compuplazaonline.com.",
+        description: "End-to-end Ubuntu 24.04 LTS VPS provisioning and production launch for the CompuPlaza Online Laravel storefront. Covered migrating Apache to `mpm_prefork` with PHP 8.3 `mod_php`, clean SSL VirtualHosts without legacy reverse proxy rules, UFW firewall hardening, DNS routing, and reproducible deployment runbooks.",
+        highlights: [
+          "Production LAMP stack on Ubuntu 24.04 LTS featuring Apache 2.4, MariaDB, Composer, and full PHP 8.3 extension suite.",
+          "Permanent fix for HTTP 503 errors by switching from `mpm_event` and legacy reverse proxy config to direct `mpm_prefork` + `mod_php` serving `/public`.",
+          "Hardened filesystem ownership (`www-data`, `775` on `storage/` and `bootstrap/cache/`), UFW firewall (22/80/443), and Laravel production caches.",
+          "Automated Certbot (Let's Encrypt) HTTPS certificates with HTTP-to-HTTPS redirection and full operations runbook."
         ]
       }
     }

@@ -82,33 +82,6 @@
   </div>
   <div class="noise-film" aria-hidden="true"></div>
 
-  <!-- Custom Magnetic Cursor -->
-  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" id="cursor-ring" aria-hidden="true">
-    <span class="cursor-ring-label" id="cursor-label">EXPLORE</span>
-  </div>
-
-  <!-- Boot Sequence Preloader -->
-  <div class="preloader" id="preloader" role="status" aria-label="Cargando portafolio">
-    <div class="preloader-top">
-      <span>ROJDEV // ARCHITECTURAL MONOLITH v2026</span>
-      <span data-i18n="preloader.cluster">PROXMOX_VE // ODOO_V16_V19 // UBUNTU_SERVER</span>
-    </div>
-    <div class="preloader-center">
-      <div class="preloader-counter-wrap">
-        <span class="preloader-counter" id="preloader-counter">000</span>
-        <span class="preloader-unit">% // SYS_INIT</span>
-      </div>
-      <div class="preloader-bar-track">
-        <div class="preloader-bar-fill" id="preloader-bar"></div>
-      </div>
-    </div>
-    <div class="preloader-bottom">
-      <span data-i18n="preloader.boot">INICIALIZANDO TELEMETRÍA DE SISTEMAS</span>
-      <span data-i18n="preloader.ready">ARQUITECTURA LISTA PARA DESPLIEGUE</span>
-    </div>
-  </div>
-
   <!-- Floating Editorial HUD Header -->
   <header class="hud-header">
     <nav class="hud-nav-inner" aria-label="Navegación Principal">
@@ -117,11 +90,6 @@
           <span class="brand-dot"></span>
           <span>ROJDEV</span>
         </a>
-        <div class="brand-telemetry">
-          <span>ODOO v16–v19 // BACKEND & INFRA</span>
-          <span>·</span>
-          <span id="live-vet-clock">VET UTC-4</span>
-        </div>
       </div>
 
       <ul class="nav-links">
@@ -205,32 +173,53 @@
         <div class="hero-grid">
           <!-- Left Column: Editorial Monolith Typography -->
           <div class="hero-copy-col">
-            <div class="hero-status-pill">
-              <span class="status-led"></span>
-              <span data-i18n="hero.badge">DESARROLLADOR DE SOFTWARE · ACTUALMENTE DESARROLLADOR ODOO</span>
+            <div class="hero-identity-header">
+              <div class="hero-avatar-wrap">
+                <img
+                  src="https://avatars.githubusercontent.com/u/143766069?v=4"
+                  alt="Marcos Martínez (@rojdev)"
+                  class="hero-avatar"
+                  width="64"
+                  height="64"
+                  fetchpriority="high"
+                  decoding="async"
+                >
+                <span class="hero-avatar-led" aria-hidden="true"></span>
+              </div>
+              <div class="hero-identity-meta">
+                <span class="hero-identity-sub" data-i18n="hero.identityMeta">@rojdev · Venezuela (UTC-4) · Disponible para proyectos y roles remotos</span>
+                <span class="hero-identity-role" data-i18n="hero.badge">SOFTWARE & ODOO DEVELOPER (v16–v19) · BACKEND & INFRAESTRUCTURA</span>
+              </div>
             </div>
-
-            <p class="hero-kicker" data-i18n="hero.kicker">ARQUITECTURA BACKEND · ODOO ERP (v16–v19) · INFRAESTRUCTURA UBUNTU SERVER</p>
 
             <h1 class="hero-headline">
               <span class="line-wrap" data-i18n="hero.titleLine1">MARCOS</span>
               <span class="line-wrap accent-stroke" data-i18n="hero.titleLine2">MARTÍNEZ</span>
             </h1>
 
-            <p class="hero-sub-serif" data-i18n="hero.titleItalic">Sistemas que escalan bajo presión.</p>
+            <p class="hero-sub-serif" data-i18n="hero.titleItalic">Sistemas críticos que escalan bajo presión.</p>
 
             <p class="hero-description" data-i18n="hero.description">
-              Desarrollador de Software enfocado en construir el núcleo operativo de las empresas: desde hipervisores Bare-Metal en Proxmox y despliegues en Ubuntu Server con Docker, hasta microservicios de alto rendimiento en Laravel/Node.js/Bun y desarrollo corporativo en Odoo ERP (v16 a v19).
+              Diseño, construyo y opero software de principio a fin: desde servidores Proxmox y clústeres Docker en Ubuntu Server hasta módulos empresariales Odoo ERP (v16–v19) y backends de alto rendimiento en Laravel, Bun/Hono y Python.
             </p>
 
+            <div class="hero-proof-strip">
+              <p class="hero-proof-item" data-i18n="hero.proofTech">
+                <strong class="hero-proof-label">Para equipos de ingeniería:</strong> Clean Architecture (DDD), migraciones complejas sin regresiones y autonomía real en producción.
+              </p>
+              <p class="hero-proof-item" data-i18n="hero.proofClient">
+                <strong class="hero-proof-label">Para empresas y clientes:</strong> un solo perfil capaz de levantar tu infraestructura, integrar facturación fiscal y entregar sistemas listos para operar.
+              </p>
+            </div>
+
             <div class="hero-cta-row">
-              <a href="#experience" class="btn-magnetic btn-primary" data-cursor="TRACK RECORD">
-                <span data-i18n="hero.ctaPrimary">Explorar Trayectoria</span>
-                <span>↓</span>
-              </a>
-              <a href="#showcase" class="btn-magnetic btn-secondary" data-cursor="CASE STUDIES">
+              <a href="#showcase" class="btn-magnetic btn-primary" data-cursor="CASE STUDIES">
                 <span data-i18n="hero.ctaSecondary">Arquitectura & Proyectos</span>
                 <span>→</span>
+              </a>
+              <a href="#experience" class="btn-magnetic btn-secondary" data-cursor="TRACK RECORD">
+                <span data-i18n="hero.ctaPrimary">Explorar Trayectoria</span>
+                <span>↓</span>
               </a>
               <a href="https://www.linkedin.com/in/marcos-martinez-rojdev/" target="_blank" rel="noopener noreferrer" class="btn-magnetic btn-secondary" data-cursor="LINKEDIN">
                 <span>LinkedIn ↗</span>
@@ -240,19 +229,8 @@
             <div class="hero-metrics-grid" id="hero-metrics-grid"></div>
           </div>
 
-          <!-- Right Column: Parallax Telemetry Cards + Interactive CLI Terminal -->
-          <div class="hero-visual-stage" data-parallax-speed="0.18">
-            <div class="floating-telemetry-badges">
-              <div class="telemetry-mini-card">
-                <span class="telemetry-mini-title" data-i18n="hero.floatingCards.card1Title">ENTERPRISE ERP // ODOO v16–v19</span>
-                <span class="telemetry-mini-sub" data-i18n="hero.floatingCards.card1Sub">Módulos a Medida · Migración v16→v19 · Facturación Fiscal API</span>
-              </div>
-              <div class="telemetry-mini-card">
-                <span class="telemetry-mini-title" data-i18n="hero.floatingCards.card2Title">INFRASTRUCTURE // TIER 01-04</span>
-                <span class="telemetry-mini-sub" data-i18n="hero.floatingCards.card2Sub">Proxmox VE · Ubuntu Server LTS · Docker · PostgreSQL 17</span>
-              </div>
-            </div>
-
+          <!-- Right Column: Interactive CLI Terminal -->
+          <div class="hero-visual-stage">
             <!-- Interactive CLI Terminal -->
             <div class="cli-window" role="region" aria-label="Terminal interactiva de Marcos Martínez">
               <div class="cli-header">
@@ -284,7 +262,7 @@
                   type="text"
                   id="cli-input"
                   class="cli-input"
-                  placeholder="Escribe un comando (help, whoami, experience, projects, odoo, portuguesa)..."
+                  placeholder="Escribe un comando (ej. help, whoami, odoo, projects)..."
                   aria-label="Comando de terminal"
                 >
               </form>
@@ -350,7 +328,7 @@
           <div class="exp-hud-box">
             <div class="exp-hud-counter">
               <span class="exp-hud-big-num" id="exp-hud-num">01</span>
-              <span class="exp-hud-total">/ 04 ETAPAS CLAVE</span>
+              <span class="exp-hud-total" data-i18n="experience.totalLabel">/ 05 ETAPAS CLAVE</span>
             </div>
 
             <div>
@@ -417,7 +395,7 @@
       </div>
 
       <div class="archive-filter-bar" role="tablist" aria-label="Filtrar proyectos por categoría">
-        <button type="button" class="filter-tab-btn is-active" data-archive-filter="all" data-i18n="archive.filters.all">Todos los Sistemas (11)</button>
+        <button type="button" class="filter-tab-btn is-active" data-archive-filter="all" data-i18n="archive.filters.all">Todos los Sistemas (12)</button>
         <button type="button" class="filter-tab-btn" data-archive-filter="opensource" data-i18n="archive.filters.opensource">Open Source & Impacto</button>
         <button type="button" class="filter-tab-btn" data-archive-filter="enterprise" data-i18n="archive.filters.enterprise">Full Stack & ERP</button>
         <button type="button" class="filter-tab-btn" data-archive-filter="backend" data-i18n="archive.filters.backend">Backend & Bots</button>
@@ -449,14 +427,6 @@
             <span class="arch-tier-metric" id="gh-sync-status" data-i18n="arsenal.githubSynced">Conectado en vivo a api.github.com/users/rojdev</span>
           </div>
 
-          <div class="gh-profile-row">
-            <img src="https://avatars.githubusercontent.com/u/143766069?v=4" alt="Marcos Martínez (@rojdev)" class="gh-avatar" width="60" height="60" loading="lazy">
-            <div>
-              <h3 style="font-family:var(--font-display);font-size:1.25rem;font-weight:800;">Marcos Martínez (@rojdev)</h3>
-              <p style="font-family:var(--font-mono);font-size:0.76rem;color:var(--text-secondary);">Software Developer · Odoo ERP (v16–v19) · Venezuela</p>
-            </div>
-          </div>
-
           <div class="gh-stats-row">
             <div class="gh-stat-box">
               <div class="gh-stat-num" id="gh-stat-repos">20+</div>
@@ -475,27 +445,27 @@
           <div class="gh-live-repos-list" id="gh-live-repos-list">
             <a href="https://github.com/Josemigg16/sos-logistica-vzla" target="_blank" rel="noopener noreferrer" class="gh-repo-pill">
               <span>Portuguesa Unida (sos-logistica)</span>
-              <span style="color:var(--accent-emerald)">TypeScript / DDD ↗</span>
+              <span style="color:var(--text-secondary)">TypeScript / DDD ↗</span>
             </a>
             <a href="https://github.com/CalitoTech/sos-venezuela-data" target="_blank" rel="noopener noreferrer" class="gh-repo-pill">
               <span>sos-venezuela-data</span>
-              <span style="color:var(--accent-emerald)">Python / ETL ↗</span>
+              <span style="color:var(--text-secondary)">Python / ETL ↗</span>
             </a>
             <a href="https://github.com/rojdev/odoo-debug" target="_blank" rel="noopener noreferrer" class="gh-repo-pill">
               <span>odoo-debug</span>
-              <span style="color:var(--accent-emerald)">Manifest V3 ↗</span>
+              <span style="color:var(--text-secondary)">Manifest V3 ↗</span>
             </a>
             <a href="https://github.com/rojdev/Doxamp" target="_blank" rel="noopener noreferrer" class="gh-repo-pill">
               <span>Doxamp</span>
-              <span style="color:var(--accent-emerald)">Docker LAMP ↗</span>
+              <span style="color:var(--text-secondary)">Docker LAMP ↗</span>
             </a>
             <a href="https://github.com/rojdev/pz-b42-wiki" target="_blank" rel="noopener noreferrer" class="gh-repo-pill">
               <span>pz-b42-wiki</span>
-              <span style="color:var(--accent-emerald)">Web Components ↗</span>
+              <span style="color:var(--text-secondary)">Web Components ↗</span>
             </a>
             <a href="https://github.com/rojdev/bcv-usdt-diferencial" target="_blank" rel="noopener noreferrer" class="gh-repo-pill">
               <span>bcv-usdt-diferencial</span>
-              <span style="color:var(--accent-emerald)">FinTech JS ↗</span>
+              <span style="color:var(--text-secondary)">FinTech JS ↗</span>
             </a>
           </div>
         </div>

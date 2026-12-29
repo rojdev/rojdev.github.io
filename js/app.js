@@ -18,57 +18,7 @@
   let scrollVelocity = 0;
 
   /* ========================================================================
-     1. BOOT PRELOADER SEQUENCE
-     ======================================================================== */
-  function initPreloader() {
-    const preloader = document.getElementById("preloader");
-    const counterEl = document.getElementById("preloader-counter");
-    const barEl = document.getElementById("preloader-bar");
-    if (!preloader) return;
-
-    if (window.location.search.includes("instant")) {
-      preloader.classList.add("is-loaded");
-      preloader.style.display = "none";
-      return;
-    }
-
-    let progress = 0;
-    let dismissed = false;
-    const start = performance.now();
-    const duration = 650;
-
-    function finishPreloader() {
-      if (dismissed) return;
-      dismissed = true;
-      if (counterEl) counterEl.textContent = "100";
-      if (barEl) barEl.style.width = "100%";
-      setTimeout(() => {
-        preloader.classList.add("is-loaded");
-        setTimeout(() => preloader.setAttribute("aria-hidden", "true"), 900);
-      }, 100);
-    }
-
-    // Fail-safe timeout for mobile low-power mode or throttled rAF
-    setTimeout(finishPreloader, 1100);
-
-    function tick(now) {
-      if (dismissed) return;
-      const elapsed = now - start;
-      progress = Math.min(100, Math.round((elapsed / duration) * 100));
-      if (counterEl) counterEl.textContent = String(progress).padStart(3, "0");
-      if (barEl) barEl.style.width = `${progress}%`;
-
-      if (progress < 100) {
-        requestAnimationFrame(tick);
-      } else {
-        finishPreloader();
-      }
-    }
-    requestAnimationFrame(tick);
-  }
-
-  /* ========================================================================
-     2. THEME TOGGLE (Modern Web Guidance `dark-mode-toggle` exact pattern)
+     1. THEME TOGGLE (Modern Web Guidance `dark-mode-toggle` exact pattern)
      ======================================================================== */
   function initThemeToggle() {
     const meta = document.querySelector('meta[name="color-scheme"]');
@@ -110,6 +60,10 @@
         drawSkillRadar();
       }
     });
+
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+      drawSkillRadar();
+    });
   }
 
   /* ========================================================================
@@ -140,7 +94,7 @@
       vx: (Math.random() - 0.5) * 0.35,
       vy: (Math.random() - 0.5) * 0.35,
       radius: Math.random() * 2 + 1,
-      isAccent: i % 5 === 0
+      isAccent: i % 6 === 0
     }));
 
     window.addEventListener("resize", () => {
@@ -214,8 +168,8 @@
           if (dist < 145) {
             const lineAlpha = (1 - dist / 145) * 0.16 * Math.min(a.alpha, b.alpha);
             ctx.strokeStyle = a.isAccent
-              ? `rgba(255, 59, 29, ${lineAlpha * 1.6})`
-              : `rgba(16, 185, 129, ${lineAlpha})`;
+              ? `rgba(255, 59, 29, ${lineAlpha * 1.4})`
+              : `rgba(148, 163, 184, ${lineAlpha})`;
             ctx.lineWidth = 0.8;
             ctx.beginPath();
             ctx.moveTo(a.px, a.py);
@@ -230,7 +184,7 @@
         const p = projected[i];
         ctx.fillStyle = p.isAccent
           ? `rgba(255, 59, 29, ${p.alpha})`
-          : `rgba(16, 185, 129, ${p.alpha * 0.85})`;
+          : `rgba(148, 163, 184, ${p.alpha * 0.85})`;
         ctx.beginPath();
         ctx.arc(p.px, p.py, Math.max(1, p.radius), 0, Math.PI * 2);
         ctx.fill();
@@ -242,60 +196,6 @@
     }
 
     render();
-  }
-
-  /* ========================================================================
-     4. CUSTOM MAGNETIC CURSOR & CARD SPOTLIGHT
-     ======================================================================== */
-  function initCustomCursor() {
-    const dot = document.getElementById("cursor-dot");
-    const ring = document.getElementById("cursor-ring");
-    const label = document.getElementById("cursor-label");
-    if (!dot || !ring || window.matchMedia("(pointer: coarse)").matches) return;
-
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
-    let ringX = mouseX;
-    let ringY = mouseY;
-
-    window.addEventListener("mousemove", (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
-    }, { passive: true });
-
-    function animateCursor() {
-      ringX += (mouseX - ringX) * 0.16;
-      ringY += (mouseY - ringY) * 0.16;
-      ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
-      requestAnimationFrame(animateCursor);
-    }
-    requestAnimationFrame(animateCursor);
-
-    document.addEventListener("mouseover", (e) => {
-      const interactive = e.target.closest("[data-cursor]");
-      if (interactive) {
-        document.body.classList.add("cursor-hover");
-        if (label) label.textContent = interactive.getAttribute("data-cursor") || "EXPLORE";
-      }
-    });
-
-    document.addEventListener("mouseout", (e) => {
-      const interactive = e.target.closest("[data-cursor]");
-      if (interactive) {
-        document.body.classList.remove("cursor-hover");
-      }
-    });
-
-    // Spotlight coordinates for bento cards
-    document.addEventListener("mousemove", (e) => {
-      const card = e.target.closest(".bento-project-card");
-      if (card) {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
-        card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
-      }
-    }, { passive: true });
   }
 
   /* ========================================================================
@@ -312,6 +212,18 @@
         if (val && k in val) val = val[k];
       }
       if (typeof val === "string") el.textContent = val;
+    });
+
+    document.querySelectorAll(".hero-proof-item[data-i18n]").forEach((el) => {
+      const text = el.textContent || "";
+      const colonIdx = text.indexOf(":");
+      if (colonIdx > 0) {
+        const label = document.createElement("strong");
+        label.className = "hero-proof-label";
+        label.textContent = text.slice(0, colonIdx + 1);
+        el.textContent = "";
+        el.append(label, document.createTextNode(text.slice(colonIdx + 1)));
+      }
     });
 
     const cliInput = document.getElementById("cli-input");
@@ -699,8 +611,8 @@
       (document.querySelector('meta[name="color-scheme"]')?.content === "light dark" &&
         window.matchMedia("(prefers-color-scheme: light)").matches);
 
-    const strokeGrid = isLight ? "rgba(11, 13, 19, 0.16)" : "rgba(243, 241, 236, 0.16)";
-    const textCol = isLight ? "#0b0d13" : "#f3f1ec";
+    const strokeGrid = isLight ? "rgba(15, 23, 42, 0.2)" : "rgba(248, 250, 252, 0.2)";
+    const textCol = isLight ? "#09090b" : "#f8fafc";
 
     ctx.clearRect(0, 0, size, size);
 
@@ -749,9 +661,9 @@
       else ctx.lineTo(x, y);
     });
     ctx.closePath();
-    ctx.fillStyle = "rgba(255, 59, 29, 0.24)";
+    ctx.fillStyle = isLight ? "rgba(200, 37, 11, 0.2)" : "rgba(255, 59, 29, 0.24)";
     ctx.fill();
-    ctx.strokeStyle = "#ff3b1d";
+    ctx.strokeStyle = isLight ? "#c8250b" : "#ff3b1d";
     ctx.lineWidth = 2;
     ctx.stroke();
   }
@@ -834,7 +746,7 @@
           printLine(
             `<span class="cmd-cyan">Comandos disponibles / Available commands:</span><br>` +
               `· <span class="cmd-accent">whoami</span>     → Perfil profesional & rol actual<br>` +
-              `· <span class="cmd-accent">experience</span> → Historial laboral (Corpoeureka, Portuguesa Unida, ACICA, Alcaldía)<br>` +
+              `· <span class="cmd-accent">experience</span> → Historial laboral (Corpoeureka, Portuguesa Unida, CompuPlaza, ACICA, Alcaldía)<br>` +
               `· <span class="cmd-accent">projects</span>   → Listar sistemas & contribuciones Open Source<br>` +
               `· <span class="cmd-accent">odoo</span>       → Desarrollo en Odoo ERP (v16 a v19)<br>` +
               `· <span class="cmd-accent">portuguesa</span> → Inspeccionar arquitectura DDD de Portuguesa Unida<br>` +
@@ -856,8 +768,9 @@
           printLine(
             `<span class="cmd-cyan">[01] Corpoeureka (Actual)</span> — Desarrollador de Software & Odoo ERP (v16 a v19, Facturación Fiscal, Jaspersoft)<br>` +
               `<span class="cmd-cyan">[02] Portuguesa Unida & SOS Venezuela</span> — Open Source Contributor (Clean Architecture + DDD en 11 capas, MapLibre GL, Scrapers Python)<br>` +
-              `<span class="cmd-cyan">[03] ACICA (Grupo ACICA · Tedoin · Sutecon)</span> — Coordinador TI & Full Stack / Backend (Clúster 2 nodos Docker/Ubuntu, Control Ventas Laravel 12 + MinIO, API Publicidad SMB2 para Odoo)<br>` +
-              `<span class="cmd-cyan">[04] Alcaldía del Municipio Páez</span> — Software Developer & SysAdmin (SACWAN Quasar, Bot Python, SIA Indicadores)`
+              `<span class="cmd-cyan">[03] CompuPlaza Online (Ene 2026)</span> — Infraestructura Linux & Despliegue en Producción (VPS Ubuntu 24.04, LAMP PHP 8.3/Apache mpm_prefork, Certbot HTTPS, UFW, compuplazaonline.com)<br>` +
+              `<span class="cmd-cyan">[04] ACICA (Grupo ACICA · Tedoin · Sutecon)</span> — Coordinador TI & Full Stack / Backend (Clúster 2 nodos Docker/Ubuntu, Control Ventas Laravel 12 + MinIO, API Publicidad SMB2 para Odoo)<br>` +
+              `<span class="cmd-cyan">[05] Alcaldía del Municipio Páez</span> — Software Developer & SysAdmin (SACWAN Quasar, Bot Python, SIA Indicadores)`
           );
           break;
 
@@ -1161,7 +1074,7 @@
       if (!cmdList) return;
       const q = query.trim().toLowerCase();
       const actions = [
-        { label: "Ir a Experiencia Laboral (Corpoeureka, Portuguesa Unida, ACICA, Alcaldía)", tag: "NAV", run: () => document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" }) },
+        { label: "Ir a Experiencia Laboral (Corpoeureka, Portuguesa Unida, CompuPlaza, ACICA, Alcaldía)", tag: "NAV", run: () => document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" }) },
         { label: "Ir a Arquitectura de 4 Capas (Proxmox → Ubuntu Server → Odoo v16–v19)", tag: "NAV", run: () => document.getElementById("architecture")?.scrollIntoView({ behavior: "smooth" }) },
         { label: "Ir a Casos de Estudio Horizontal", tag: "NAV", run: () => document.getElementById("showcase")?.scrollIntoView({ behavior: "smooth" }) },
         { label: "Cambiar Idioma (ES ⇄ EN)", tag: "I18N", run: () => toggleLanguage() },
@@ -1253,7 +1166,7 @@
               (r) => `
             <a href="${r.html_url}" target="_blank" rel="noopener noreferrer" class="gh-repo-pill" data-cursor="PUBLIC REPO">
               <span>${r.name}</span>
-              <span style="color:var(--accent-emerald)">${r.language || "Open Source"} ↗</span>
+              <span style="color:var(--text-secondary)">${r.language || "Open Source"} ↗</span>
             </a>
           `
             )
@@ -1370,17 +1283,27 @@
         }
       });
     }
+
+    // Spotlight coordinates for bento cards
+    if (!window.matchMedia("(pointer: coarse)").matches) {
+      document.addEventListener("mousemove", (e) => {
+        const card = e.target.closest(".bento-project-card");
+        if (card) {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+          card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+        }
+      }, { passive: true });
+    }
   }
 
   /* ========================================================================
      INITIALIZATION ENTRYPOINT
      ======================================================================== */
   document.addEventListener("DOMContentLoaded", () => {
-    initPreloader();
     initThemeToggle();
     renderAllContent();
     initTopologyCanvas();
-    initCustomCursor();
     initCliTerminal();
     initUIControls();
     initModalsAndCommandPalette();
