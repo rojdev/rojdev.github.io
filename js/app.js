@@ -235,53 +235,114 @@
 
   function renderArchitectureSection(t) {
     const listEl = document.getElementById("arch-tiers-list");
-    const stackEl = document.getElementById("iso-stack");
-    if (!listEl || !stackEl) return;
+    const stackEl = document.getElementById("arch-layer-stack");
+    const layerListEl = document.getElementById("arch-layer-list");
+    if (!listEl || !stackEl || !layerListEl) return;
 
-    stackEl.innerHTML = t.arch.tiers
+    const visuals = window.ARCH_VISUALS || { icon: () => "", scene: () => "" };
+
+    layerListEl.innerHTML = t.arch.tiers
       .map(
-        (tier, idx) => `
-      <div class="iso-plate ${idx === activeTierIndex ? "is-active" : ""}" data-tier="${idx}" data-cursor="TIER 0${4 - idx}">
-        <span class="iso-plate-code">${tier.tier}</span>
-        <strong class="iso-plate-title">${tier.name.split("·")[0].trim()}</strong>
-        <span class="iso-plate-sub">${tier.metric}</span>
-      </div>
-    `
+        (tier, idx) => {
+          const isActive = idx === activeTierIndex;
+          const tierNum = tier.id?.split("-")[1] || String(4 - idx);
+          const tags = (tier.tags || [])
+            .map(
+              (tag) =>
+                `<span class="arch-layer-tag"><span class="arch-layer-tag-dot" aria-hidden="true"></span>${tag}</span>`
+            )
+            .join("");
+          const tagsLabel = tier.tags && tier.tags.length ? ` ${tier.tags.join(", ")}.` : "";
+          return `
+      <button type="button" class="arch-layer-btn ${isActive ? "is-active" : ""}" data-tier="${idx}" data-cursor="TIER ${tierNum}" aria-pressed="${isActive}" aria-label="${tier.tier}: ${tier.short}. ${tier.value}. ${tier.name}.${tagsLabel}">
+        <span class="arch-layer-icon" aria-hidden="true">${visuals.icon(tierNum)}</span>
+        <span class="arch-layer-body">
+          <span class="arch-layer-code">TIER ${tierNum}</span>
+          <strong class="arch-layer-name">${tier.short}</strong>
+          <span class="arch-layer-tech">${tier.name}</span>
+          <span class="arch-layer-tags">${tags}</span>
+        </span>
+        <span class="arch-layer-art" aria-hidden="true">${visuals.scene(tierNum)}</span>
+      </button>
+    `;
+        }
       )
       .join("");
 
     listEl.innerHTML = t.arch.tiers
       .map(
-        (tier, idx) => `
-      <article class="arch-tier-card scroll-reveal-item ${idx === activeTierIndex ? "is-active" : ""}" data-tier-card="${idx}" data-cursor="INSPECT">
-        <div class="arch-tier-top">
-          <span class="arch-tier-code">${tier.tier}</span>
-          <span class="arch-tier-metric">${tier.metric}</span>
-        </div>
-        <h3 class="arch-tier-name">${tier.name}</h3>
-        <p class="arch-tier-summary">${tier.summary}</p>
-        <div class="arch-tier-specs">
-          ${tier.specs.map((s) => `<span class="spec-chip">${s}</span>`).join("")}
+        (tier, idx) => {
+          const isActive = idx === activeTierIndex;
+          const tierNum = tier.id?.split("-")[1] || String(4 - idx);
+          return `
+      <article class="arch-tier-card scroll-reveal-item ${isActive ? "is-active" : ""}" data-tier-card="${idx}" data-cursor="INSPECT">
+        <button type="button" class="arch-tier-toggle" id="arch-tier-toggle-${idx}" data-tier-toggle="${idx}" aria-expanded="${isActive}" aria-controls="arch-tier-panel-${idx}">
+          <span class="arch-tier-top">
+            <span class="arch-tier-icon" aria-hidden="true">${visuals.icon(tierNum)}</span>
+            <span class="arch-tier-heading">
+              <span class="arch-tier-code">${tier.tier}</span>
+              <span class="arch-tier-name">${tier.name}</span>
+              <span class="arch-tier-value">${tier.value}</span>
+            </span>
+            <span class="arch-tier-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </span>
+        </button>
+        <div class="arch-tier-panel" id="arch-tier-panel-${idx}" role="region" aria-labelledby="arch-tier-toggle-${idx}" aria-hidden="${!isActive}">
+          <div class="arch-tier-panel-inner">
+            <p class="arch-tier-summary">${tier.summary}</p>
+            <div class="arch-tier-specs">
+              ${tier.specs.map((s) => `<span class="spec-chip">${s}</span>`).join("")}
+            </div>
+            <div class="arch-tier-evidence">
+              <span class="arch-tier-evidence-label">${t.arch.evidenceLabel}</span>
+              <span class="arch-tier-metric">${tier.evidence}</span>
+            </div>
+          </div>
         </div>
       </article>
-    `
+    `;
+        }
       )
       .join("");
 
-    const setActiveTier = (idx) => {
+    const setActiveTier = (idx, focusPlate = false) => {
       activeTierIndex = idx;
-      document.querySelectorAll(".iso-plate").forEach((el, i) => el.classList.toggle("is-active", i === idx));
-      document.querySelectorAll(".arch-tier-card").forEach((el, i) => el.classList.toggle("is-active", i === idx));
+      document.querySelectorAll(".arch-layer-btn").forEach((el, i) => {
+        const active = i === idx;
+        el.classList.toggle("is-active", active);
+        el.setAttribute("aria-pressed", String(active));
+        if (active && focusPlate) el.focus();
+      });
+      document.querySelectorAll(".arch-tier-card").forEach((el, i) => {
+        const active = i === idx;
+        el.classList.toggle("is-active", active);
+        const toggle = el.querySelector("[data-tier-toggle]");
+        const panel = el.querySelector(".arch-tier-panel");
+        if (toggle) toggle.setAttribute("aria-expanded", String(active));
+        if (panel) panel.setAttribute("aria-hidden", String(!active));
+      });
     };
 
-    stackEl.querySelectorAll(".iso-plate").forEach((plate) => {
-      plate.addEventListener("mouseenter", () => setActiveTier(Number(plate.dataset.tier)));
-      plate.addEventListener("click", () => setActiveTier(Number(plate.dataset.tier)));
+    layerListEl.querySelectorAll(".arch-layer-btn").forEach((layer) => {
+      const idx = Number(layer.dataset.tier);
+      layer.addEventListener("mouseenter", () => setActiveTier(idx));
+      layer.addEventListener("focus", () => setActiveTier(idx));
+      layer.addEventListener("click", () => setActiveTier(idx));
     });
 
-    listEl.querySelectorAll(".arch-tier-card").forEach((card) => {
-      card.addEventListener("mouseenter", () => setActiveTier(Number(card.dataset.tierCard)));
-      card.addEventListener("click", () => setActiveTier(Number(card.dataset.tierCard)));
+    stackEl.onkeydown = (e) => {
+      if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+      e.preventDefault();
+      const next = e.key === "ArrowUp"
+        ? (activeTierIndex - 1 + t.arch.tiers.length) % t.arch.tiers.length
+        : (activeTierIndex + 1) % t.arch.tiers.length;
+      setActiveTier(next, true);
+    };
+
+    listEl.querySelectorAll("[data-tier-toggle]").forEach((toggle) => {
+      toggle.addEventListener("click", () => setActiveTier(Number(toggle.dataset.tierToggle)));
     });
   }
 
@@ -374,16 +435,10 @@
     const numEl = document.getElementById("exp-hud-num");
     const compEl = document.getElementById("exp-hud-company");
     const roleEl = document.getElementById("exp-hud-role");
-    const scoreEl = document.getElementById("exp-hud-score");
-    const fillEl = document.getElementById("exp-hud-fill");
-    const textEl = document.getElementById("exp-hud-impact-text");
 
     if (numEl) numEl.textContent = job.index;
     if (compEl) compEl.textContent = job.company;
     if (roleEl) roleEl.textContent = job.role;
-    if (scoreEl) scoreEl.textContent = job.impactScore;
-    if (fillEl) fillEl.style.width = job.impactScore;
-    if (textEl) textEl.textContent = job.impactText;
 
     document.querySelectorAll(".exp-dossier-card").forEach((el, i) => el.classList.toggle("is-active", i === idx));
     document.querySelectorAll(".exp-step-btn").forEach((el, i) => el.classList.toggle("is-active", i === idx));
@@ -442,7 +497,7 @@
               ${repoActionHtml}
               ${
                 p.liveUrl
-                  ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="hud-pill-btn" data-cursor="LIVE">
+                  ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="hud-pill-btn showcase-demo-btn" data-cursor="LIVE">
                       <span>${t.showcase.demoBtn} ↗</span>
                     </a>`
                   : ""
@@ -459,10 +514,13 @@
     const grid = document.getElementById("archive-bento-grid");
     if (!grid) return;
 
-    const filtered =
+    const filtered = (
       currentFilter === "all"
         ? DATA.projects
-        : DATA.projects.filter((p) => p.category === currentFilter);
+        : DATA.projects.filter((p) => p.category === currentFilter)
+    )
+      .slice()
+      .sort((a, b) => (b.date || b.year).localeCompare(a.date || a.year));
 
     grid.innerHTML = filtered
       .map((p) => {
@@ -981,11 +1039,6 @@
               name: "Portuguesa Unida (sos-logistica)",
               html_url: "https://github.com/Josemigg16/sos-logistica-vzla",
               language: "TypeScript / DDD"
-            },
-            {
-              name: "sos-venezuela-data",
-              html_url: "https://github.com/CalitoTech/sos-venezuela-data",
-              language: "Python / ETL"
             }
           ];
           const combined = [...contributed, ...publicRepos].slice(0, 6);
@@ -1060,16 +1113,6 @@
   function initUIControls() {
     document.getElementById("lang-toggle-btn")?.addEventListener("click", toggleLanguage);
     document.getElementById("copy-email-btn")?.addEventListener("click", copyEmailToClipboard);
-
-    const explodeBtn = document.getElementById("iso-explode-btn");
-    const isoStack = document.getElementById("iso-stack");
-    if (explodeBtn && isoStack) {
-      explodeBtn.addEventListener("click", () => {
-        const exploded = isoStack.classList.toggle("is-exploded");
-        const t = DATA.i18n[currentLang];
-        explodeBtn.textContent = exploded ? t.arch.collapseBtn : t.arch.explodeBtn;
-      });
-    }
 
     document.querySelectorAll("[data-archive-filter]").forEach((btn) => {
       btn.addEventListener("click", () => {

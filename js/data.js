@@ -87,41 +87,61 @@ window.ROJDEV_DATA = {
         tag: "02 // ARQUITECTURA DE SISTEMAS VERTICAL",
         title: "Del silicio al",
         titleItalic: "proceso de negocio.",
-        subtitle: "Mi ventaja competitiva radica en comprender cada eslabón de ejecución. No solo escribo el código de aplicación: diseño la topología de red, administro Ubuntu Server, orquesto los contenedores y optimizo las consultas SQL.",
-        explodeBtn: "Expandir Capas en 3D",
-        collapseBtn: "Compactar Topología",
+        subtitle: "Diseño, desarrollo y opero sistemas completos de principio a fin: infraestructura, backend de alto rendimiento, aplicaciones full stack, agentes de IA con LLMs y Odoo ERP (v16–v19). Como Forward Deployed Engineer e AI Engineer, trabajo con autonomía técnica y visión de negocio para convertir cada necesidad en sistemas estables, seguros y medibles.",
+        stackLabel: "TOPOLOGÍA // STACK DE 4 CAPAS",
+        stackBadge: "4 CAPAS · 1 RESPONSABLE",
+        stackTop: "NEGOCIO & EXPERIENCIA",
+        stackBottom: "HARDWARE & VIRTUALIZACIÓN",
+        stageHint: "Haz clic o usa las flechas para explorar cada capa",
+        evidenceLabel: "EVIDENCIA",
         tiers: [
           {
             id: "tier-04",
-            tier: "TIER 04 // APPLICATION & ERP LAYER",
-            name: "Odoo ERP (v16–v19) · Laravel 12 · Bun/Hono · React 19",
-            summary: "Lógica de negocio corporativa, módulos Odoo a medida a través de cuatro versiones mayores, arquitecturas limpias DDD e interfaces reactivas.",
-            specs: ["Odoo v16 a v19 & OWL", "Laravel 12 + Inertia", "Bun + Hono + Drizzle DDD", "Jaspersoft & QWeb PDF", "REST / SOAP Fiscal APIs"],
-            metric: "Latencia P95 < 85ms"
+            tier: "TIER 04 // APLICACIÓN & NEGOCIO",
+            short: "Aplicación & ERP",
+            name: "Odoo ERP · Laravel · React",
+            tags: ["ERP", "API", "PDF"],
+            value: "Ventas, facturación y operación sin fricción",
+            summary: "Módulos Odoo v16–v19 a medida, backends Laravel 12, APIs fiscales REST/SOAP e interfaces React 19 con arquitectura limpia.",
+            specs: ["Odoo v16–v19 & OWL", "Laravel 12 + Inertia", "React 19 + TypeScript", "Bun + Hono + Drizzle DDD", "Jaspersoft & QWeb PDF", "REST / SOAP Fiscal APIs"],
+            metric: "P95 < 85ms",
+            evidence: "P95 < 85ms en endpoints críticos"
           },
           {
             id: "tier-03",
-            tier: "TIER 03 // CONTAINER & DATA RUNTIME",
-            name: "Docker Engine · PostgreSQL 17 · MinIO S3 · Redis",
-            summary: "Aislamiento reproducible mediante Docker Compose, almacenamiento de objetos compatible con S3 y bases de datos transaccionales de alta concurrencia.",
-            specs: ["Docker Compose Multi-Stage", "PostgreSQL 17 Tuning", "MinIO Object Storage", "SMB2 Network Streaming", "Automated TDD Suites"],
-            metric: "Zero-Config Reproducibility"
+            tier: "TIER 03 // DATOS & CONTENEDORES",
+            short: "Datos & Contenedores",
+            name: "Docker · PostgreSQL · MinIO · Redis",
+            tags: ["Docker", "SQL", "S3"],
+            value: "Datos seguros, reproducibles y disponibles",
+            summary: "Contenedores Docker Compose multi-stage, PostgreSQL 17 optimizado, objetos MinIO S3, Redis y suites TDD automatizadas.",
+            specs: ["Docker Compose Multi-Stage", "PostgreSQL 17 Tuning", "MinIO Object Storage", "Redis Cache & Queues", "SMB2 Network Streaming", "Automated TDD Suites"],
+            metric: "Despliegue en 1 comando",
+            evidence: "Despliegue reproducible en un comando"
           },
           {
             id: "tier-02",
-            tier: "TIER 02 // UBUNTU SERVER & REVERSE PROXY",
-            name: "Ubuntu Server LTS · NGINX · Apache · SSL · Systemd",
-            summary: "Servidores Ubuntu Server endurecidos (SSH hardening, UFW), balanceo por proxy inverso NGINX, certificados automatizados y demonios supervisados.",
-            specs: ["Ubuntu Server LTS", "NGINX Reverse Proxy", "Let's Encrypt TLS 1.3", "Systemd Daemons", "Bash / PowerShell Automation"],
-            metric: "Hardened Security Posture"
+            tier: "TIER 02 // SERVIDOR & RED",
+            short: "Servidor & Red",
+            name: "Ubuntu Server · NGINX · TLS",
+            tags: ["HTTPS", "Proxy", "SSH"],
+            value: "Servicio estable, protegido y con HTTPS automático",
+            summary: "Ubuntu Server LTS endurecido (SSH/UFW), proxy inverso NGINX, TLS 1.3 con Let's Encrypt y demonios supervisados con Systemd.",
+            specs: ["Ubuntu Server LTS", "NGINX Reverse Proxy", "Let's Encrypt TLS 1.3", "Systemd Daemons", "UFW & SSH Hardening", "Bash / PowerShell Automation"],
+            metric: "TLS 1.3 automatizado",
+            evidence: "TLS 1.3 automatizado · hardening SSH/UFW"
           },
           {
             id: "tier-01",
-            tier: "TIER 01 // BARE-METAL HYPERVISOR",
-            name: "Proxmox VE Cluster · LXC · KVM · ZFS Storage",
-            summary: "Virtualización tipo 1 sobre hardware dedicado, contenedores LXC de bajo overhead, máquinas virtuales KVM aisladas y snapshots instantáneos.",
-            specs: ["Proxmox VE Hypervisor", "KVM & LXC Containers", "VLAN Network Segmentation", "Automated Backups", "Resource Telemetry"],
-            metric: "Bare-Metal Efficiency"
+            tier: "TIER 01 // INFRAESTRUCTURA & VIRTUALIZACIÓN",
+            short: "Infraestructura",
+            name: "Proxmox VE · KVM/LXC · ZFS",
+            tags: ["Cloud", "KVM/LXC", "ZFS"],
+            value: "Base confiable, escalable y recuperable",
+            summary: "Clúster Proxmox VE de 2 nodos con virtualización KVM/LXC, almacenamiento ZFS, segmentación VLAN, backups y telemetría.",
+            specs: ["Proxmox VE Hypervisor", "KVM & LXC Containers", "ZFS Storage & Snapshots", "VLAN Network Segmentation", "Automated Backups", "Resource Telemetry"],
+            metric: "2 nodos · 100% integridad",
+            evidence: "Clúster de 2 nodos · 100% integridad de datos en migración"
           }
         ]
       },
@@ -130,7 +150,6 @@ window.ROJDEV_DATA = {
         title: "Experiencia",
         titleItalic: "comprobada en producción.",
         subtitle: "Un recorrido por las organizaciones, plataformas de impacto nacional e infraestructuras críticas donde he construido, migrado y desplegado software.",
-        impactLabel: "IMPACTO ARQUITECTÓNICO",
         stackLabel: "TECNOLOGÍAS CLAVE",
         deliverablesLabel: "HITOS & ENTREGABLES",
         blueprintLabel: "ESQUEMA DE ARQUITECTURA EN ESTE ROL",
@@ -144,8 +163,6 @@ window.ROJDEV_DATA = {
             location: "Venezuela · Presencial / Híbrido",
             period: "Actualidad · Presente",
             status: "ROL ACTUAL",
-            impactScore: "98%",
-            impactText: "Desarrollo de módulos core, migraciones Odoo v16 a v19 y facturación fiscal.",
             summary: "Desarrollo de módulos empresariales personalizados en Odoo ERP (versiones 16, 17, 18 y 19) adaptados a flujos complejos de negocio corporativo, migración técnica de addons entre versiones, integraciones de facturación digital en Venezuela y refactorización profunda para optimización de rendimiento.",
             bullets: [
               "Arquitectura y desarrollo de módulos Odoo a medida (Python, XML, OWL Framework) desde la versión 16 hasta la versión 19, alineados con reglas financieras, logísticas y operativas de cada cliente.",
@@ -164,20 +181,17 @@ window.ROJDEV_DATA = {
             id: "portuguesa-unida",
             index: "02",
             role: "Open Source Contributor · Full Stack & Clean Architecture",
-            company: "Portuguesa Unida & SOS Venezuela",
+            company: "Portuguesa Unida",
             location: "Venezuela · Colaboración Abierta",
             period: "2026",
             status: "IMPACTO HUMANITARIO & OPEN SOURCE",
-            impactScore: "96%",
-            impactText: "Módulo de emergencias geoespaciales bajo Clean Architecture + DDD y scrapers de datos.",
-            summary: "Contribución de ingeniería de software en plataformas abiertas de respuesta humanitaria y logística en tiempo real para Venezuela ('Portuguesa Unida - Centros de Acopio' y 'SOS Venezuela Datos'), aplicando arquitectura limpia (DDD), visualización en mapas interactivos y extracción automatizada de datos.",
+            summary: "Contribución de ingeniería de software en 'Portuguesa Unida - Centros de Acopio', plataforma abierta de respuesta humanitaria y logística en tiempo real para Venezuela, aplicando arquitectura limpia (DDD) y visualización en mapas interactivos.",
             bullets: [
               "Diseñé e implementé en 'Portuguesa Unida' (sos-logistica-vzla) el módulo completo de Emergencias e Incidencias siguiendo Clean Architecture y Domain-Driven Design (DDD) en 11 capas (Entidad de dominio, Errores de dominio, Puertos de repositorio, Casos de uso Create/List/Update y pruebas TDD in-memory).",
               "Desarrollé adaptadores de persistencia con Drizzle ORM sobre PostgreSQL (`onConflictDoUpdate`) y endpoints en Hono (Bun) con máquina de estados sin borrado destructivo (`ACTIVE → CONTAINED → CLOSED`) y control de acceso para roles ADMIN/MANAGER.",
-              "Construí la visualización geoespacial de emergencias en React 19 + MapLibre GL (`MapIncidentMarker` con halos pulsantes dinámicos según estado), sincronizada con TanStack React Query v5 y el panel administrativo `/admin/incidents`.",
-              "Desarrollé scrapers automatizados en Python para 'SOS Venezuela Data' (`CalitoTech/sos-venezuela-data`) encargados de extraer, normalizar y deduplicar registros hacia PostgreSQL."
+              "Construí la visualización geoespacial de emergencias en React 19 + MapLibre GL (`MapIncidentMarker` con halos pulsantes dinámicos según estado), sincronizada con TanStack React Query v5 y el panel administrativo `/admin/incidents`."
             ],
-            tech: ["Bun", "Hono", "Clean Architecture & DDD", "Drizzle ORM", "React 19", "MapLibre GL", "TanStack Query v5", "TypeScript", "Python Scrapers", "PostgreSQL"],
+            tech: ["Bun", "Hono", "Clean Architecture & DDD", "Drizzle ORM", "React 19", "MapLibre GL", "TanStack Query v5", "TypeScript", "PostgreSQL"],
             blueprint: {
               title: "Arquitectura DDD & Mapa de Emergencias (Portuguesa Unida)",
               nodes: ["React 19 + MapLibre GL", "Hono REST API (Bun)", "11-Layer DDD Use Cases", "Drizzle ORM + PostgreSQL"]
@@ -191,8 +205,6 @@ window.ROJDEV_DATA = {
             location: "Venezuela · Remoto",
             period: "Enero 2026",
             status: "DESPLIEGUE EN PRODUCCIÓN & DEVOPS",
-            impactScore: "95%",
-            impactText: "Puesta en producción LAMP en Ubuntu 24.04 LTS, solución de Error 503 y HTTPS con Certbot.",
             summary: "Aprovisionamiento de servidor VPS en Ubuntu 24.04 LTS y despliegue en producción de la plataforma e-commerce en Laravel (compuplazaonline.com): configuración del stack LAMP (Apache 2.4, PHP 8.3 y MariaDB), corrección definitiva de errores 503 mediante VirtualHosts limpios, endurecimiento de permisos y firewall UFW, DNS y certificados SSL/TLS.",
             bullets: [
               "Aprovisioné el servidor VPS desde cero sobre Ubuntu 24.04 LTS con stack LAMP completo: Apache 2.4, MariaDB, Composer global y PHP 8.3 con drivers críticos (`php-mysql`, `php-sqlite3`, `php-gd`, `php-xml`, `php-curl`, `php-mbstring`, `php-zip`, `php-bcmath`).",
@@ -214,18 +226,16 @@ window.ROJDEV_DATA = {
             location: "Venezuela",
             period: "2025",
             status: "INFRAESTRUCTURA & ARQUITECTURA ENTREGADA",
-            impactScore: "96%",
-            impactText: "Clúster de 2 nodos Docker/Ubuntu, portal de ventas de alto volumen y API Samba SMB2 para Odoo.",
             summary: "Coordinación de infraestructura TI y desarrollo de sistemas centrales para el grupo corporativo ACICA (ACICA, Tedoin y Sutecon): desde la distribución de carga entre nodos de servidores y migración de contenedores Docker con volúmenes persistentes, hasta el desarrollo de portales transaccionales de ventas e integraciones SMB2 con Odoo.",
             bullets: [
               "Optimización de infraestructura distribuyendo la carga del servidor principal entre 2 nodos (Proxmox VE / Ubuntu Server), mejorando las velocidades de respuesta de las aplicaciones internas y migrando los contenedores Docker junto con sus volúmenes garantizando el 100% de integridad de la información.",
-              "Desarrollé 'Control Ventas Inter Tedoin', un sistema integral de gestión y control de ventas de alto volumen utilizando Laravel 12, React 19 (Inertia.js), PostgreSQL 17, TypeScript, Tailwind CSS 4.0 y almacenamiento de objetos MinIO (S3).",
+              "Desarrollé para Tedoin una plataforma de control de ventas, instalaciones y comisiones para contratistas ISP utilizando Laravel 12, React 19 (Inertia.js), PostgreSQL 17, TypeScript, Tailwind CSS 4.0 y almacenamiento de objetos compatible con S3 (MinIO).",
               "Diseñé y construí 'API Publicidad', un microservicio en Node.js y Express (con CI/CD a Docker Hub) que consulta y transmite archivos multimedia desde carpetas compartidas mediante protocolo Samba (SMB2) para ser consumida en el sistema Odoo en el módulo web como página de publicidad.",
               "Estandaricé entornos desacoplados de contenedores Docker para desarrollo y producción corporativa sobre Ubuntu Server."
             ],
             tech: ["Proxmox VE", "Ubuntu Server", "Docker & Volumes", "Odoo Web Module", "Laravel 12", "React 19 (Inertia.js)", "Node.js / Express", "Samba / SMB2", "PostgreSQL 17", "MinIO S3", "TypeScript"],
             blueprint: {
-              title: "Clúster de 2 Nodos Docker · Ventas Tedoin & API SMB2 → Odoo",
+              title: "Clúster de 2 Nodos Docker · Ventas ISP & API SMB2 → Odoo",
               nodes: ["2-Node Ubuntu/Docker Cluster", "Laravel 12 + React 19 + MinIO", "Node.js SMB2 API", "Odoo Web Module"]
             }
           },
@@ -237,8 +247,6 @@ window.ROJDEV_DATA = {
             location: "Portuguesa, Venezuela",
             period: "Etapa Anterior",
             status: "GOBIERNO DIGITAL",
-            impactScore: "94%",
-            impactText: "Digitalización de atención ciudadana, indicadores municipales y bot de Telegram.",
             summary: "Lideré la creación de plataformas digitales de atención ciudadana, tableros ejecutivos de indicadores de gestión municipal, bots de asistencia automatizada y administración integral de servidores Ubuntu Server y bases de datos.",
             bullets: [
               "Creador del 'Sistema de Recolección de Información y Encuestas Ciudadanas' (SACWAN / Atención al Ciudadano) con frontend reactivo en Vue 3 (Quasar Framework, Pinia, Tailwind CSS) y API REST en Node.js/Express con MySQL y autenticación JWT.",
@@ -269,7 +277,7 @@ window.ROJDEV_DATA = {
         tag: "04 // ARCHIVO COMPLETO DE SISTEMAS & CONTRIBUCIONES",
         title: "Catálogo de",
         titleItalic: "Proyectos & Open Source.",
-        subtitle: "Acceso a los sistemas empresariales, contribuciones Open Source (Portuguesa Unida, SOS Venezuela), microservicios y herramientas construidas en mi carrera. Haz clic en cualquier tarjeta para abrir su plano técnico.",
+        subtitle: "Acceso a los sistemas empresariales, contribuciones Open Source (Portuguesa Unida), microservicios y herramientas construidas en mi carrera. Haz clic en cualquier tarjeta para abrir su plano técnico.",
         filters: {
           all: "Todos los Sistemas (12)",
           enterprise: "Full Stack & ERP",
@@ -429,41 +437,61 @@ window.ROJDEV_DATA = {
         tag: "02 // VERTICAL SYSTEMS ARCHITECTURE",
         title: "From bare silicon to",
         titleItalic: "business logic.",
-        subtitle: "My competitive edge lies in owning the entire execution stack. I don't just write application code: I design network topologies, harden Ubuntu Server nodes, orchestrate containers, and tune SQL queries.",
-        explodeBtn: "Explode 3D Layers",
-        collapseBtn: "Collapse Topology",
+        subtitle: "I design, build, and operate complete systems end to end: infrastructure, high-performance backends, full-stack applications, AI agents powered by LLMs, and Odoo ERP (v16–v19). As a Forward Deployed Engineer and AI Engineer, I work with technical autonomy and business vision to turn every requirement into stable, secure, and measurable systems.",
+        stackLabel: "TOPOLOGY // 4-TIER STACK",
+        stackBadge: "4 LAYERS · 1 OWNER",
+        stackTop: "BUSINESS & EXPERIENCE",
+        stackBottom: "HARDWARE & VIRTUALIZATION",
+        stageHint: "Click a layer or use the arrow keys to explore",
+        evidenceLabel: "EVIDENCE",
         tiers: [
           {
             id: "tier-04",
-            tier: "TIER 04 // APPLICATION & ERP LAYER",
-            name: "Odoo ERP (v16–v19) · Laravel 12 · Bun/Hono · React 19",
-            summary: "Enterprise business logic, custom Odoo addons across four major versions, Clean Architecture DDD services, and reactive SPA interfaces.",
-            specs: ["Odoo v16 to v19 & OWL", "Laravel 12 + Inertia", "Bun + Hono + Drizzle DDD", "Jaspersoft & QWeb PDF", "REST / SOAP Fiscal APIs"],
-            metric: "P95 Latency < 85ms"
+            tier: "TIER 04 // APPLICATION & BUSINESS",
+            short: "Application & ERP",
+            name: "Odoo ERP · Laravel · React",
+            tags: ["ERP", "API", "PDF"],
+            value: "Frictionless sales, billing, and operations",
+            summary: "Custom Odoo v16–v19 modules, Laravel 12 backends, REST/SOAP fiscal APIs, and React 19 interfaces built on Clean Architecture.",
+            specs: ["Odoo v16–v19 & OWL", "Laravel 12 + Inertia", "React 19 + TypeScript", "Bun + Hono + Drizzle DDD", "Jaspersoft & QWeb PDF", "REST / SOAP Fiscal APIs"],
+            metric: "P95 < 85ms",
+            evidence: "P95 < 85ms on critical endpoints"
           },
           {
             id: "tier-03",
-            tier: "TIER 03 // CONTAINER & DATA RUNTIME",
-            name: "Docker Engine · PostgreSQL 17 · MinIO S3 · Redis",
-            summary: "Reproducible isolation with Docker Compose, S3-compatible object storage, and high-concurrency relational databases.",
-            specs: ["Docker Compose Multi-Stage", "PostgreSQL 17 Tuning", "MinIO Object Storage", "SMB2 Network Streaming", "Automated TDD Suites"],
-            metric: "Zero-Config Reproducibility"
+            tier: "TIER 03 // DATA & CONTAINERS",
+            short: "Data & Containers",
+            name: "Docker · PostgreSQL · MinIO · Redis",
+            tags: ["Docker", "SQL", "S3"],
+            value: "Secure, reproducible, and available data",
+            summary: "Multi-stage Docker Compose containers, tuned PostgreSQL 17, MinIO S3 object storage, Redis, and automated TDD suites.",
+            specs: ["Docker Compose Multi-Stage", "PostgreSQL 17 Tuning", "MinIO Object Storage", "Redis Cache & Queues", "SMB2 Network Streaming", "Automated TDD Suites"],
+            metric: "One-command deploy",
+            evidence: "Reproducible deployment in a single command"
           },
           {
             id: "tier-02",
-            tier: "TIER 02 // UBUNTU SERVER & REVERSE PROXY",
-            name: "Ubuntu Server LTS · NGINX · Apache · SSL · Systemd",
-            summary: "Hardened Ubuntu Server hosts (SSH hardening, UFW), NGINX reverse proxy load balancing, automated TLS certificates, and supervised daemons.",
-            specs: ["Ubuntu Server LTS", "NGINX Reverse Proxy", "Let's Encrypt TLS 1.3", "Systemd Daemons", "Bash / PowerShell Automation"],
-            metric: "Hardened Security Posture"
+            tier: "TIER 02 // SERVER & NETWORK",
+            short: "Server & Network",
+            name: "Ubuntu Server · NGINX · TLS",
+            tags: ["HTTPS", "Proxy", "SSH"],
+            value: "Stable, hardened service with automated HTTPS",
+            summary: "Hardened Ubuntu Server LTS (SSH/UFW), NGINX reverse proxy, Let's Encrypt TLS 1.3, and Systemd-supervised daemons.",
+            specs: ["Ubuntu Server LTS", "NGINX Reverse Proxy", "Let's Encrypt TLS 1.3", "Systemd Daemons", "UFW & SSH Hardening", "Bash / PowerShell Automation"],
+            metric: "Automated TLS 1.3",
+            evidence: "Automated TLS 1.3 · SSH/UFW hardening"
           },
           {
             id: "tier-01",
-            tier: "TIER 01 // BARE-METAL HYPERVISOR",
-            name: "Proxmox VE Cluster · LXC · KVM · ZFS Storage",
-            summary: "Type-1 bare-metal virtualization, low-overhead LXC containers, isolated KVM virtual machines, and instant ZFS snapshots.",
-            specs: ["Proxmox VE Hypervisor", "KVM & LXC Containers", "VLAN Network Segmentation", "Automated Backups", "Resource Telemetry"],
-            metric: "Bare-Metal Efficiency"
+            tier: "TIER 01 // INFRASTRUCTURE & VIRTUALIZATION",
+            short: "Infrastructure",
+            name: "Proxmox VE · KVM/LXC · ZFS",
+            tags: ["Cloud", "KVM/LXC", "ZFS"],
+            value: "Reliable, scalable, and recoverable foundation",
+            summary: "2-node Proxmox VE cluster with KVM/LXC virtualization, ZFS storage, VLAN segmentation, backups, and telemetry.",
+            specs: ["Proxmox VE Hypervisor", "KVM & LXC Containers", "ZFS Storage & Snapshots", "VLAN Network Segmentation", "Automated Backups", "Resource Telemetry"],
+            metric: "2 nodes · 100% integrity",
+            evidence: "2-node cluster · 100% data integrity during migration"
           }
         ]
       },
@@ -472,7 +500,6 @@ window.ROJDEV_DATA = {
         title: "Production-proven",
         titleItalic: "development experience.",
         subtitle: "A chronicle of the organizations, national open-source initiatives, and mission-critical infrastructures where I have built, migrated, and deployed software.",
-        impactLabel: "ARCHITECTURAL IMPACT",
         stackLabel: "CORE TECHNOLOGIES",
         deliverablesLabel: "KEY MILESTONES",
         blueprintLabel: "SYSTEM ARCHITECTURE IN THIS ROLE",
@@ -486,8 +513,6 @@ window.ROJDEV_DATA = {
             location: "Venezuela · On-site / Hybrid",
             period: "Present · Current Role",
             status: "CURRENT ROLE",
-            impactScore: "98%",
-            impactText: "Core ERP module development, Odoo v16–v19 migrations & fiscal API billing.",
             summary: "Developing custom Odoo ERP modules (versions 16, 17, 18, and 19) tailored to complex corporate workflows, migrating custom addons across major versions, integrating digital fiscal invoicing in Venezuela, and refactoring codebases for peak performance.",
             bullets: [
               "Architecting and developing bespoke Odoo modules (Python, XML, OWL Framework) across Odoo v16, v17, v18, and v19 aligned with financial, logistics, and operational business logic.",
@@ -506,20 +531,17 @@ window.ROJDEV_DATA = {
             id: "portuguesa-unida",
             index: "02",
             role: "Open Source Contributor · Full Stack & Clean Architecture",
-            company: "Portuguesa Unida & SOS Venezuela",
+            company: "Portuguesa Unida",
             location: "Venezuela · Open Source Collaboration",
             period: "2026",
             status: "CIVIC & HUMANITARIAN OPEN SOURCE",
-            impactScore: "96%",
-            impactText: "11-layer Clean Architecture + DDD emergency mapping module & automated data scrapers.",
-            summary: "Software engineering contributor to real-time humanitarian logistics and emergency response platforms in Venezuela ('Portuguesa Unida - Centros de Acopio' and 'SOS Venezuela Data'), implementing Clean Architecture (DDD), interactive geospatial mapping, and automated ETL scrapers.",
+            summary: "Software engineering contributor to 'Portuguesa Unida - Centros de Acopio', a real-time humanitarian logistics and emergency response platform in Venezuela, implementing Clean Architecture (DDD) and interactive geospatial mapping.",
             bullets: [
               "Engineered the complete Emergencies & Incidents module for 'Portuguesa Unida' (sos-logistica-vzla) following Clean Architecture and Domain-Driven Design (DDD) across 11 layers (Domain entity, Domain errors, Repository port, Create/List/Update Use Cases, and TDD in-memory tests).",
               "Built persistence adapters with Drizzle ORM on PostgreSQL (`onConflictDoUpdate`) and Hono HTTP routes on Bun featuring non-destructive state transitions (`ACTIVE → CONTAINED → CLOSED`) and ADMIN/MANAGER role gates.",
-              "Developed the real-time geospatial incident visualization in React 19 + MapLibre GL (`MapIncidentMarker` with dynamic pulsing severity halos), integrated with TanStack React Query v5 and the `/admin/incidents` console.",
-              "Authored Python extraction scrapers for 'SOS Venezuela Data' (`CalitoTech/sos-venezuela-data`) normalizing and deduplicating records into PostgreSQL."
+              "Developed the real-time geospatial incident visualization in React 19 + MapLibre GL (`MapIncidentMarker` with dynamic pulsing severity halos), integrated with TanStack React Query v5 and the `/admin/incidents` console."
             ],
-            tech: ["Bun", "Hono", "Clean Architecture & DDD", "Drizzle ORM", "React 19", "MapLibre GL", "TanStack Query v5", "TypeScript", "Python Scrapers", "PostgreSQL"],
+            tech: ["Bun", "Hono", "Clean Architecture & DDD", "Drizzle ORM", "React 19", "MapLibre GL", "TanStack Query v5", "TypeScript", "PostgreSQL"],
             blueprint: {
               title: "DDD Architecture & Geospatial Emergency Map (Portuguesa Unida)",
               nodes: ["React 19 + MapLibre GL", "Hono REST API (Bun)", "11-Layer DDD Use Cases", "Drizzle ORM + PostgreSQL"]
@@ -533,8 +555,6 @@ window.ROJDEV_DATA = {
             location: "Venezuela · Remote",
             period: "January 2026",
             status: "PRODUCTION DEPLOYMENT & DEVOPS",
-            impactScore: "95%",
-            impactText: "Production LAMP rollout on Ubuntu 24.04 LTS, HTTP 503 resolution & Certbot HTTPS.",
             summary: "End-to-end VPS provisioning on Ubuntu 24.04 LTS and production deployment of the CompuPlaza Online Laravel e-commerce platform (compuplazaonline.com): LAMP stack engineering (Apache 2.4, PHP 8.3, MariaDB), VirtualHost overhaul eliminating 503 errors, filesystem and UFW firewall hardening, DNS routing, and automated TLS.",
             bullets: [
               "Provisioned a fresh Ubuntu 24.04 LTS VPS with a production LAMP stack: Apache 2.4, MariaDB, global Composer, and PHP 8.3 with required extensions (`php-mysql`, `php-sqlite3`, `php-gd`, `php-xml`, `php-curl`, `php-mbstring`, `php-zip`, `php-bcmath`).",
@@ -556,18 +576,16 @@ window.ROJDEV_DATA = {
             location: "Venezuela",
             period: "2025",
             status: "INFRASTRUCTURE & DELIVERED ARCHITECTURE",
-            impactScore: "96%",
-            impactText: "2-node Docker/Ubuntu cluster, high-volume sales portal & Samba SMB2 API for Odoo.",
             summary: "Led IT infrastructure optimization and core software engineering across the ACICA corporate group (ACICA, Tedoin, and Sutecon): from load-balancing server workloads across 2 nodes and migrating Docker containers with persistent volumes, to building high-volume sales platforms and SMB2 media integrations for Odoo.",
             bullets: [
               "Optimized server infrastructure by distributing primary workloads across 2 nodes (Proxmox VE / Ubuntu Server), significantly improving internal application response times and migrating Docker containers alongside their persistent volumes with 100% data integrity.",
-              "Built 'Control Ventas Inter Tedoin', a high-volume sales management and auditing platform powered by Laravel 12, React 19 (Inertia.js), PostgreSQL 17, TypeScript, Tailwind CSS 4.0, and MinIO S3-compatible object storage.",
+              "Built for Tedoin a sales, installation, and commission control platform for ISP contractors powered by Laravel 12, React 19 (Inertia.js), PostgreSQL 17, TypeScript, Tailwind CSS 4.0, and S3-compatible object storage (MinIO).",
               "Engineered 'API Publicidad', a specialized Node.js/Express microservice (with Docker Hub CI/CD) that queries and streams media from shared drives over the Samba (SMB2) protocol to be consumed by Odoo's web module as an advertising portal.",
               "Standardized decoupled Docker Compose environments across Ubuntu Server nodes for seamless development and production deployments."
             ],
             tech: ["Proxmox VE", "Ubuntu Server", "Docker & Volumes", "Odoo Web Module", "Laravel 12", "React 19 (Inertia.js)", "Node.js / Express", "Samba / SMB2", "PostgreSQL 17", "MinIO S3", "TypeScript"],
             blueprint: {
-              title: "2-Node Docker Cluster · Tedoin Sales & SMB2 API → Odoo",
+              title: "2-Node Docker Cluster · ISP Sales & SMB2 API → Odoo",
               nodes: ["2-Node Ubuntu/Docker Cluster", "Laravel 12 + React 19 + MinIO", "Node.js SMB2 API", "Odoo Web Module"]
             }
           },
@@ -579,8 +597,6 @@ window.ROJDEV_DATA = {
             location: "Portuguesa, Venezuela",
             period: "Previous Role",
             status: "CIVIC TECH INFRASTRUCTURE",
-            impactScore: "94%",
-            impactText: "Digital citizen services, municipal KPI dashboards & async Telegram bot.",
             summary: "Spearheaded the development of digital citizen platforms, internal management KPI dashboards, automated notification bots, and Ubuntu Server infrastructure.",
             bullets: [
               "Created the 'Citizen Survey & Information Collection' platform (SACWAN / Atención al Ciudadano) using Vue 3 (Quasar Framework, Pinia, Tailwind CSS) backed by a secure Node.js/Express REST API with MySQL and JWT authentication.",
@@ -611,7 +627,7 @@ window.ROJDEV_DATA = {
         tag: "04 // COMPLETE SYSTEM & OPEN-SOURCE ARCHIVE",
         title: "Catalog of",
         titleItalic: "Projects & Open Source.",
-        subtitle: "Explore the enterprise platforms, Open Source contributions (Portuguesa Unida, SOS Venezuela), microservices, and developer tools built throughout my career. Click any card to inspect its technical blueprint.",
+        subtitle: "Explore the enterprise platforms, Open Source contributions (Portuguesa Unida), microservices, and developer tools built throughout my career. Click any card to inspect its technical blueprint.",
         filters: {
           all: "All Systems (12)",
           enterprise: "Full Stack & ERP",
@@ -711,6 +727,7 @@ window.ROJDEV_DATA = {
       isPrivate: false,
       category: "opensource",
       year: "2026",
+      date: "2026-12-20",
       accent: "#ff3b1d",
       repoUrl: "https://github.com/Josemigg16/sos-logistica-vzla",
       liveUrl: null,
@@ -742,39 +759,40 @@ window.ROJDEV_DATA = {
       }
     },
     {
-      id: "tedoin-sales",
-      code: "SYS_02",
+      id: "isp-contractor-sales",
+      code: "SYS_06",
       featured: true,
       isPrivate: true,
       category: "enterprise",
-      year: "2026",
+      year: "2025",
+      date: "2025-10-15",
       accent: "#10b981",
       repoUrl: null,
-      liveUrl: null,
-      tech: ["Laravel 12", "React 19", "Inertia.js", "PostgreSQL 17", "MinIO S3", "TypeScript", "Tailwind 4.0", "Docker"],
+      liveUrl: "https://control-ventas-isp-contratista-af8b22f5c535.herokuapp.com",
+      tech: ["Laravel 12", "React 19", "Inertia.js", "PostgreSQL 17", "MinIO S3", "TypeScript", "Tailwind 4.0", "Docker", "Heroku"],
       diagram: ["React 19 + shadcn/ui", "Laravel 12 Engine", "MinIO S3 Storage", "PostgreSQL 17"],
       es: {
-        title: "Control Ventas Inter Tedoin (Grupo ACICA)",
-        type: "Sistema Empresarial de Alto Volumen (Privado)",
-        tagline: "Arquitectura transaccional de ventas para ACICA / Tedoin / Sutecon con MinIO S3 y Docker.",
-        description: "Sistema integral de gestión, auditoría y control de ventas de alto volumen. Combina la velocidad de Laravel 12 y React 19 mediante Inertia.js con PostgreSQL 17 para integridad transaccional y MinIO para almacenamiento distribuido de comprobantes y activos.",
+        title: "Control de Ventas, Instalaciones y Comisiones para Contratista ISP (Tedoin)",
+        type: "Sistema de Gestión para Contratistas ISP (Plantilla Desplegable)",
+        tagline: "Control integral de ventas, instalaciones, inventario y comisiones para contratistas ISP, desarrollado para Tedoin con Laravel, React y PostgreSQL.",
+        description: "Sistema integral de gestión, auditoría y control de ventas, instalaciones y comisiones para contratistas ISP, desarrollado originalmente en 2025 para Tedoin. Combina Laravel 12 y React 19 mediante Inertia.js con PostgreSQL 17 para integridad transaccional y almacenamiento compatible con S3; en 2026 se ajustaron la sanitización, el seeding y el empaquetado para desplegarlo como plantilla en Heroku.",
         highlights: [
           "Arquitectura de contenedores Docker separada para desarrollo (Laravel Sail, PHP 8.4, Node 22) y despliegue en producción.",
-          "Almacenamiento de objetos auto-alojado con MinIO (API S3 en puerto 9000/9001) para gestión masiva de documentos.",
-          "Restauración y migración optimizada de esquemas de alto volumen sobre PostgreSQL 17 (`pg_restore`).",
-          "Interfaz reactiva tipada con TypeScript, Tailwind CSS 4.0 y componentes de alta densidad visual."
+          "Módulos de ventas, instalaciones guiadas por etapas, inventario de equipos e insumos, recuperaciones y reglas de comisiones con reportes PDF.",
+          "Esquema PostgreSQL reproducible y seeding genérico idempotente para desplegar la plantilla sin dependencias de empresas.",
+          "Interfaz reactiva tipada con TypeScript, Tailwind CSS 4.0 y build de assets con Vite listo para Heroku (buildpacks Node + PHP)."
         ]
       },
       en: {
-        title: "Control Ventas Inter Tedoin (ACICA Group)",
-        type: "High-Volume Enterprise Sales System (Private)",
-        tagline: "Transactional sales architecture for ACICA / Tedoin / Sutecon with MinIO S3 and Docker.",
-        description: "End-to-end management, auditing, and control platform for high-volume sales operations. Pairs Laravel 12 and React 19 via Inertia.js with PostgreSQL 17 for transactional integrity and MinIO for distributed object storage.",
+        title: "Sales, Installation & Commission Control for ISP Contractors (Tedoin)",
+        type: "ISP Contractor Management System (Deployable Template)",
+        tagline: "End-to-end sales, installation, inventory, and commission control for ISP contractors, originally built for Tedoin with Laravel, React, and PostgreSQL.",
+        description: "Integrated management, auditing, and control platform for ISP contractor sales, installations, and commissions, originally developed in 2025 for Tedoin. Pairs Laravel 12 and React 19 via Inertia.js with PostgreSQL 17 for transactional integrity and S3-compatible storage; during 2026, sanitization, seeding, and packaging were refined to deploy it as a Heroku template.",
         highlights: [
           "Sanitized, decoupled Docker topologies for local development (PHP 8.4, Node 22) and production environments.",
-          "Self-hosted S3-compatible object storage powered by MinIO for high-throughput document and receipt management.",
-          "Optimized bulk database restoration and migration workflows on PostgreSQL 17 (`pg_restore`).",
-          "Type-safe reactive operator interface built with TypeScript, Tailwind CSS 4.0, and shadcn/ui."
+          "Sales, step-by-step installation workflows, equipment and supply inventory, recoveries, and configurable commission rules with PDF reports.",
+          "Reproducible PostgreSQL schema and idempotent generic seeding to deploy the template without company-specific dependencies.",
+          "Type-safe reactive interface built with TypeScript, Tailwind CSS 4.0, and a Vite asset build ready for Heroku (Node + PHP buildpacks)."
         ]
       }
     },
@@ -785,6 +803,7 @@ window.ROJDEV_DATA = {
       isPrivate: false,
       category: "devops",
       year: "2026",
+      date: "2026-02-13",
       accent: "#a855f7",
       repoUrl: "https://github.com/rojdev/odoo-debug",
       liveUrl: null,
@@ -822,6 +841,7 @@ window.ROJDEV_DATA = {
       isPrivate: false,
       category: "devops",
       year: "2026",
+      date: "2026-01-06",
       accent: "#06b6d4",
       repoUrl: "https://github.com/rojdev/Doxamp",
       liveUrl: null,
@@ -853,49 +873,13 @@ window.ROJDEV_DATA = {
       }
     },
     {
-      id: "sos-venezuela-data",
-      code: "SYS_05",
-      featured: false,
-      isPrivate: false,
-      category: "opensource",
-      year: "2026",
-      accent: "#f43f5e",
-      repoUrl: "https://github.com/CalitoTech/sos-venezuela-data",
-      liveUrl: "https://web-phi-six-84.vercel.app",
-      tech: ["Python", "ETL Scrapers", "PostgreSQL 16", "Docker Compose", "TypeScript", "Deduplication SQL"],
-      diagram: ["Multi-Source Web Scrapers", "Python Normalization", "PostgreSQL ON CONFLICT", "Public Search API"],
-      es: {
-        title: "SOS Venezuela · Pipeline & Scrapers de Datos",
-        type: "Ingeniería de Datos & Open Source Humanitario",
-        tagline: "Extracción automatizada, normalización y deduplicación centralizada de registros en tiempo real.",
-        description: "Plataforma centralizada de búsqueda y consolidación de datos de personas desaparecidas tras el sismo en Venezuela. Contribuí implementando módulos de scraping en Python (`scrap_desaparecidosterremotovenezuela.py`, `scrap_encuentralos_tecnosoft.py`) integrados al pipeline de deduplicación en PostgreSQL.",
-        highlights: [
-          "Desarrollo de scrapers especializados en Python para consolidar fuentes dispersas en un esquema relacional único.",
-          "Normalización de registros y soporte a la estrategia de deduplicación por cédula o clave compuesta `(full_name, date_of_birth)`.",
-          "Integración directa con flujo `INSERT ... ON CONFLICT DO UPDATE` en PostgreSQL 16 contenerizado con Docker.",
-          "Exposición de datos limpios hacia la API pública y el buscador en vivo desplegado en Vercel."
-        ]
-      },
-      en: {
-        title: "SOS Venezuela · Humanitarian Data Pipeline & Scrapers",
-        type: "Data Engineering & Humanitarian Open Source",
-        tagline: "Automated multi-source web scraping, normalization, and PostgreSQL deduplication pipeline.",
-        description: "Centralized search and data aggregation platform following the Venezuela earthquake. I contributed specialized Python extraction scrapers (`scrap_desaparecidosterremotovenezuela.py`, `scrap_encuentralos_tecnosoft.py`) feeding the unified PostgreSQL deduplication schema.",
-        highlights: [
-          "Built automated Python scrapers harvesting and normalizing fragmented external data sources into a single schema.",
-          "Supported strict deduplication constraints via national ID (`cedula`) or composite `(full_name, date_of_birth)` keys.",
-          "Idempotent `INSERT ... ON CONFLICT DO UPDATE` ingestion on Dockerized PostgreSQL 16.",
-          "Powers a real-time public REST API and searchable web interface deployed on Vercel."
-        ]
-      }
-    },
-    {
       id: "api-publicidad",
-      code: "SYS_06",
+      code: "SYS_07",
       featured: false,
       isPrivate: true,
       category: "backend",
-      year: "2026",
+      year: "2025",
+      date: "2025-09-15",
       accent: "#f59e0b",
       repoUrl: null,
       liveUrl: null,
@@ -928,14 +912,15 @@ window.ROJDEV_DATA = {
     },
     {
       id: "venerate-bcv",
-      code: "SYS_07",
+      code: "SYS_02",
       featured: false,
       isPrivate: false,
       category: "web",
       year: "2026",
+      date: "2026-07-11",
       accent: "#10b981",
       repoUrl: "https://github.com/rojdev/bcv-usdt-diferencial",
-      liveUrl: null,
+      liveUrl: "https://bcv-usdt-diferencial.vercel.app/",
       tech: ["Vanilla JS (ES6+)", "Chart.js", "REST APIs", "CSS Glassmorphism", "DolarApi", "CriptoYa API"],
       diagram: ["DolarApi + CriptoYa P2P", "Spread Math Engine", "Multi-Currency Calc", "Chart.js Telemetry"],
       es: {
@@ -964,49 +949,13 @@ window.ROJDEV_DATA = {
       }
     },
     {
-      id: "pz-b42-wiki",
-      code: "SYS_08",
-      featured: false,
-      isPrivate: false,
-      category: "web",
-      year: "2026",
-      accent: "#eab308",
-      repoUrl: "https://github.com/rojdev/pz-b42-wiki",
-      liveUrl: null,
-      tech: ["Web Components", "Custom Elements", "ES Modules", "Vanilla CSS", "Math Simulation", "Zero-Dependencies"],
-      diagram: ["skill_data.json", "xp.js Math Engine", "<xp-table> Component", "<xp-calc> Simulator"],
-      es: {
-        title: "PZ Build 42 · Wiki & Simulador con Web Components",
-        type: "Arquitectura Vanilla Web Platform (0 Dependencias)",
-        tagline: "Portal técnico y simulador matemático construido con Web Components nativos (<xp-table>, <xp-calc>).",
-        description: "Demostración de desarrollo frontend puro sin frameworks ni empaquetadores. Implementa Custom Elements nativos en Light DOM, un motor matemático para curvas de progresión de 32,775 XP, multiplicadores de libros y cálculo de desgaste físico de herramientas.",
-        highlights: [
-          "Cero dependencias externas: arquitectura limpia basada en ES Modules nativos y Custom Elements (`<xp-table>` y `<xp-calc>`).",
-          "Motor matemático (`js/utils/xp.js`) que modela curvas exponenciales de experiencia, multiplicadores (x3 a x16) y bonos de rasgos.",
-          "Simulador reactivo de insumos y desgaste de herramientas para comparar rutas de eficiencia máxima vs. autosuficiencia.",
-          "Sistema de diseño CSS modular con tipografía tabular monoespaciada y alto contraste."
-        ]
-      },
-      en: {
-        title: "PZ Build 42 · Native Web Components Simulator",
-        type: "Zero-Dependency Vanilla Web Architecture",
-        tagline: "Technical hub and mathematical XP simulator built with native Web Components (<xp-table>, <xp-calc>).",
-        description: "A showcase of pure web platform development without frameworks or bundlers. Implements native Light DOM Custom Elements, a mathematical engine modeling 32,775 XP progression curves, skill book multipliers, and tool durability degradation.",
-        highlights: [
-          "Zero external dependencies: clean modular architecture using native ES Modules and Custom Elements (`<xp-table>`, `<xp-calc>`).",
-          "Mathematical progression engine (`js/utils/xp.js`) computing differential XP curves, book multipliers (x3–x16), and trait buffs.",
-          "Reactive material and tool-wear calculator comparing powerleveling vs. self-sufficient resource routes.",
-          "Modular CSS architecture featuring tabular monospace typography and sticky data tables."
-        ]
-      }
-    },
-    {
       id: "encuestas-ciudadanas",
       code: "SYS_09",
       featured: false,
       isPrivate: true,
       category: "enterprise",
-      year: "2025",
+      year: "2024",
+      date: "2024-04-15",
       accent: "#3b82f6",
       repoUrl: null,
       liveUrl: null,
@@ -1039,11 +988,12 @@ window.ROJDEV_DATA = {
     },
     {
       id: "sia-indicadores-bot",
-      code: "SYS_10",
+      code: "SYS_08",
       featured: false,
       isPrivate: true,
       category: "backend",
-      year: "2025",
+      year: "2024",
+      date: "2024-06-15",
       accent: "#ec4899",
       repoUrl: null,
       liveUrl: null,
@@ -1075,49 +1025,13 @@ window.ROJDEV_DATA = {
       }
     },
     {
-      id: "calculadora-cuotas",
-      code: "SYS_11",
-      featured: false,
-      isPrivate: true,
-      category: "web",
-      year: "2026",
-      accent: "#6366f1",
-      repoUrl: null,
-      liveUrl: "https://calculadora-cuotas-six.vercel.app",
-      tech: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Risk Analysis Engine", "Financial Math"],
-      diagram: ["Credit Input Params", "Financing Calculator", "Risk Analyzer Engine", "Amortization Schedule"],
-      es: {
-        title: "Simulador de Cuotas & Analizador de Riesgo",
-        type: "Herramienta FinTech en Next.js & TypeScript (Privado)",
-        tagline: "Cálculo de tablas de amortización, evaluación automática de riesgo crediticio y asesoría financiera.",
-        description: "Aplicación web financiera construida con Next.js y TypeScript que modela planes de financiamiento, genera cronogramas detallados de cuotas (`InstallmentTable`), evalúa indicadores de riesgo (`riskAnalyzer.ts`) y emite bloques de recomendación financiera.",
-        highlights: [
-          "Motor modular de cálculo financiero (`financingCalculator.ts`) separado de la capa de presentación.",
-          "Algoritmo de evaluación de riesgo (`riskAnalyzer.ts`) con clasificación dinámica mediante insignias de alerta (`RiskBadge`).",
-          "Tabla de cuotas interactiva con desglose de capital, intereses y saldos insolutos por período.",
-          "Desplegado en producción sobre Vercel con renderizado rápido y diseño adaptable."
-        ]
-      },
-      en: {
-        title: "Installment Simulator & Credit Risk Analyzer",
-        type: "Next.js & TypeScript FinTech Application (Private)",
-        tagline: "Amortization schedule generator, automated credit risk scoring, and financial advisory engine.",
-        description: "Financial web application built with Next.js and TypeScript that models financing plans, generates detailed installment schedules (`InstallmentTable`), evaluates borrower risk metrics (`riskAnalyzer.ts`), and outputs actionable financial advice.",
-        highlights: [
-          "Decoupled financial computation engine (`financingCalculator.ts`) with strict TypeScript interfaces.",
-          "Automated credit risk scoring algorithm (`riskAnalyzer.ts`) driving dynamic visual risk badges (`RiskBadge`).",
-          "Interactive installment amortization table breaking down principal, interest, and remaining balance per period.",
-          "Deployed live on Vercel with responsive modern UI components."
-        ]
-      }
-    },
-    {
       id: "compuplaza-deploy",
-      code: "SYS_12",
+      code: "SYS_05",
       featured: false,
       isPrivate: true,
       category: "devops",
       year: "2026",
+      date: "2026-01-01",
       accent: "#ff3b1d",
       repoUrl: null,
       liveUrl: "https://compuplazaonline.com",

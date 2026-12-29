@@ -246,17 +246,6 @@
               <p class="exp-hud-role" id="exp-hud-role">Desarrollador de Software & Desarrollador Odoo</p>
             </div>
 
-            <div class="exp-hud-impact">
-              <div class="exp-hud-impact-head">
-                <span data-i18n="experience.impactLabel">IMPACTO ARQUITECTÓNICO</span>
-                <strong id="exp-hud-score">98%</strong>
-              </div>
-              <div class="exp-hud-impact-bar">
-                <div class="exp-hud-impact-fill" id="exp-hud-fill"></div>
-              </div>
-              <p style="font-size:0.78rem;color:var(--text-secondary);" id="exp-hud-impact-text"></p>
-            </div>
-
             <div class="exp-hud-nav-dots" id="exp-hud-nav-dots"></div>
           </div>
         </aside>
@@ -267,7 +256,7 @@
     </section>
 
     <!-- ====================================================================
-         CHAPTER 02 — VERTICAL 4-TIER ARCHITECTURE (3D ISOMETRIC STACK)
+         CHAPTER 02 — VERTICAL 4-TIER ARCHITECTURE (VISUAL LAYER STACK)
          ==================================================================== -->
     <section id="architecture" class="section-shell cv-deferred-section">
       <div class="section-header">
@@ -280,15 +269,18 @@
       </div>
 
       <div class="arch-layout">
-        <!-- Left: Interactive 3D Isometric Stack -->
-        <div class="iso-stage-wrap">
-          <div class="iso-controls-bar">
-            <span class="iso-stage-label">TOPOLOGY // 4-TIER STACK</span>
-            <button type="button" class="hud-pill-btn" id="iso-explode-btn" data-i18n="arch.explodeBtn" data-cursor="3D STACK">
-              Expandir Capas en 3D
-            </button>
+        <!-- Left: Interactive 4-layer stack -->
+        <div class="arch-stack-wrap">
+          <div class="arch-stack-head">
+            <span class="arch-stack-label" data-i18n="arch.stackLabel">TOPOLOGÍA // STACK DE 4 CAPAS</span>
+            <span class="arch-stack-badge" data-i18n="arch.stackBadge">4 CAPAS · 1 RESPONSABLE</span>
           </div>
-          <div class="iso-stack is-exploded" id="iso-stack" role="group" aria-label="Capas de arquitectura en 3D"></div>
+          <div class="arch-layer-stack" id="arch-layer-stack" role="group" aria-label="Capas de arquitectura">
+            <span class="arch-stack-caption" data-i18n="arch.stackTop">NEGOCIO &amp; EXPERIENCIA</span>
+            <div class="arch-layer-list" id="arch-layer-list"></div>
+            <span class="arch-stack-caption" data-i18n="arch.stackBottom">HARDWARE &amp; VIRTUALIZACIÓN</span>
+          </div>
+          <p class="arch-stack-hint" id="arch-stack-hint" data-i18n="arch.stageHint">Haz clic o usa las flechas para explorar cada capa</p>
         </div>
 
         <!-- Right: Detailed Tier Specifications -->
@@ -387,10 +379,6 @@
               <span>Portuguesa Unida (sos-logistica)</span>
               <span style="color:var(--text-secondary)">TypeScript / DDD ↗</span>
             </a>
-            <a href="https://github.com/CalitoTech/sos-venezuela-data" target="_blank" rel="noopener noreferrer" class="gh-repo-pill">
-              <span>sos-venezuela-data</span>
-              <span style="color:var(--text-secondary)">Python / ETL ↗</span>
-            </a>
             <a href="https://github.com/rojdev/odoo-debug" target="_blank" rel="noopener noreferrer" class="gh-repo-pill">
               <span>odoo-debug</span>
               <span style="color:var(--text-secondary)">Manifest V3 ↗</span>
@@ -398,10 +386,6 @@
             <a href="https://github.com/rojdev/Doxamp" target="_blank" rel="noopener noreferrer" class="gh-repo-pill">
               <span>Doxamp</span>
               <span style="color:var(--text-secondary)">Docker LAMP ↗</span>
-            </a>
-            <a href="https://github.com/rojdev/pz-b42-wiki" target="_blank" rel="noopener noreferrer" class="gh-repo-pill">
-              <span>pz-b42-wiki</span>
-              <span style="color:var(--text-secondary)">Web Components ↗</span>
             </a>
             <a href="https://github.com/rojdev/bcv-usdt-diferencial" target="_blank" rel="noopener noreferrer" class="gh-repo-pill">
               <span>bcv-usdt-diferencial</span>
@@ -498,6 +482,7 @@
 
   <!-- Application Data & Engine -->
   <script src="js/data.js" defer></script>
+  <script src="js/arch-visuals.js" defer></script>
   <script src="js/app.js" defer></script>
 </body>
 </html>
