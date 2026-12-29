@@ -21,10 +21,10 @@ window.ROJDEV_DATA = {
     es: {
       nav: {
         architecture: "Arquitectura",
-        experience: "Trayectoria",
+        experience: "Experiencia",
         showcase: "Casos de Estudio",
         archive: "Proyectos",
-        arsenal: "Arsenal",
+        arsenal: "Habilidades",
         contact: "Contacto",
         cmdHint: "Comandos"
       },
@@ -34,17 +34,24 @@ window.ROJDEV_DATA = {
         ready: "ARQUITECTURA LISTA PARA DESPLIEGUE"
       },
       hero: {
-        badge: "SOFTWARE & ODOO DEVELOPER (v16–v19) · BACKEND & INFRAESTRUCTURA",
+        badge: "AI & SOFTWARE ENGINEER · FORWARD DEPLOYED · ODOO ERP (v16–v19)",
         identityMeta: "@rojdev · Venezuela (UTC-4) · Disponible para proyectos y roles remotos",
         kicker: "ARQUITECTURA BACKEND · ODOO ERP (v16–v19) · INFRAESTRUCTURA UBUNTU SERVER",
-        titleLine1: "MARCOS",
-        titleLine2: "MARTÍNEZ",
+        titleLine1: "Marcos",
+        titleLine2: "Martínez",
         titleItalic: "Sistemas críticos que escalan bajo presión.",
-        description: "Diseño, construyo y opero software de principio a fin: desde servidores Proxmox y clústeres Docker en Ubuntu Server hasta módulos empresariales Odoo ERP (v16–v19) y backends de alto rendimiento en Laravel, Bun/Hono y Python.",
-        proofTech: "Para equipos de ingeniería: Clean Architecture (DDD), migraciones complejas sin regresiones y autonomía real en producción.",
-        proofClient: "Para empresas y clientes: un solo perfil capaz de levantar tu infraestructura, integrar facturación fiscal y entregar sistemas listos para operar.",
-        ctaPrimary: "Explorar Trayectoria",
-        ctaSecondary: "Arquitectura & Proyectos",
+        roles: [
+          "Forward Deployed Engineer",
+          "Full-Stack AI Engineer",
+          "AI Engineer (LLMs & Agentes)",
+          "Odoo ERP Developer (v16–v19)",
+          "Backend & Infraestructura"
+        ],
+        description: "Construyo y pongo en producción sistemas de software e IA de principio a fin: infraestructura, backend de alto rendimiento, agentes con LLMs y Odoo ERP (v16–v19). Trabajo con autonomía técnica y visión de negocio para entregar sistemas estables y resultados medibles.",
+        proofTech: "Para equipos de ingeniería: Clean Architecture (DDD), integración de LLMs/MCP en producción, migraciones ERP sin regresiones y autonomía técnica total.",
+        proofClient: "Para empresas y clientes: perfil Forward Deployed capaz de auditar tu operación, integrar IA o facturación fiscal sobre tu ERP y entregar sistemas listos para escalar.",
+        ctaPrimary: "Proyectos y experiencia laboral",
+        ctaSecondary: "Habilidades",
         ctaTerminal: "Consola Interactiva",
         metrics: [
           { value: "v16–19", label: "Odoo Enterprise", sub: "Addons, OWL & Facturación" },
@@ -77,7 +84,7 @@ window.ROJDEV_DATA = {
         "NODE.JS SMB2 & BUN Hono API"
       ],
       arch: {
-        tag: "01 // ARQUITECTURA DE SISTEMAS VERTICAL",
+        tag: "02 // ARQUITECTURA DE SISTEMAS VERTICAL",
         title: "Del silicio al",
         titleItalic: "proceso de negocio.",
         subtitle: "Mi ventaja competitiva radica en comprender cada eslabón de ejecución. No solo escribo el código de aplicación: diseño la topología de red, administro Ubuntu Server, orquesto los contenedores y optimizo las consultas SQL.",
@@ -119,7 +126,7 @@ window.ROJDEV_DATA = {
         ]
       },
       experience: {
-        tag: "02 // TRAYECTORIA PROFESIONAL & ROLES DE INGENIERÍA",
+        tag: "01 // TRAYECTORIA PROFESIONAL & ROLES DE INGENIERÍA",
         title: "Experiencia",
         titleItalic: "comprobada en producción.",
         subtitle: "Un recorrido por las organizaciones, plataformas de impacto nacional e infraestructuras críticas donde he construido, migrado y desplegado software.",
@@ -359,7 +366,7 @@ window.ROJDEV_DATA = {
         experience: "Experience",
         showcase: "Case Studies",
         archive: "Projects",
-        arsenal: "Arsenal",
+        arsenal: "Skills",
         contact: "Contact",
         cmdHint: "Commands"
       },
@@ -369,17 +376,24 @@ window.ROJDEV_DATA = {
         ready: "ARCHITECTURE READY FOR DEPLOYMENT"
       },
       hero: {
-        badge: "SOFTWARE & ODOO DEVELOPER (v16–v19) · BACKEND & INFRASTRUCTURE",
+        badge: "AI & SOFTWARE ENGINEER · FORWARD DEPLOYED · ODOO ERP (v16–v19)",
         identityMeta: "@rojdev · Venezuela (UTC-4) · Open to remote roles & consulting",
         kicker: "BACKEND ARCHITECTURE · ODOO ERP (v16–v19) · UBUNTU SERVER INFRASTRUCTURE",
-        titleLine1: "MARCOS",
-        titleLine2: "MARTÍNEZ",
+        titleLine1: "Marcos",
+        titleLine2: "Martínez",
         titleItalic: "Mission-critical systems built to scale under pressure.",
-        description: "I architect, build, and operate software end to end—from bare-metal Proxmox and Docker clusters on Ubuntu Server to enterprise Odoo ERP (v16–v19) modules and high-throughput backends in Laravel, Bun/Hono, and Python.",
-        proofTech: "For engineering teams: Clean Architecture (DDD), zero-regression ERP migrations, and full production ownership.",
-        proofClient: "For businesses & clients: one engineer able to harden your servers, integrate fiscal APIs, and ship reliable systems fast.",
-        ctaPrimary: "Explore Track Record",
-        ctaSecondary: "Architecture & Works",
+        roles: [
+          "Forward Deployed Engineer",
+          "Full-Stack AI Engineer",
+          "Applied AI Engineer",
+          "Odoo ERP Developer (v16–v19)",
+          "Backend & Infrastructure"
+        ],
+        description: "I build and ship software and AI systems end to end: infrastructure, high-performance backends, LLM agents, and Odoo ERP (v16–v19). I combine technical autonomy with business judgment to deliver reliable systems and measurable results.",
+        proofTech: "For engineering teams: Clean Architecture (DDD), production LLM/MCP integrations, zero-regression ERP migrations, and full end-to-end ownership.",
+        proofClient: "For businesses & clients: a Forward Deployed engineer able to step into your operations, integrate AI or fiscal workflows into your ERP, and ship production-ready systems.",
+        ctaPrimary: "Projects & work experience",
+        ctaSecondary: "Skills",
         ctaTerminal: "Interactive CLI",
         metrics: [
           { value: "v16–19", label: "Odoo Enterprise", sub: "Addons, OWL & Fiscal APIs" },
@@ -412,7 +426,7 @@ window.ROJDEV_DATA = {
         "NODE.JS SMB2 & BUN Hono API"
       ],
       arch: {
-        tag: "01 // VERTICAL SYSTEMS ARCHITECTURE",
+        tag: "02 // VERTICAL SYSTEMS ARCHITECTURE",
         title: "From bare silicon to",
         titleItalic: "business logic.",
         subtitle: "My competitive edge lies in owning the entire execution stack. I don't just write application code: I design network topologies, harden Ubuntu Server nodes, orchestrate containers, and tune SQL queries.",
@@ -454,7 +468,7 @@ window.ROJDEV_DATA = {
         ]
       },
       experience: {
-        tag: "02 // PROFESSIONAL TRACK RECORD & ROLES",
+        tag: "01 // PROFESSIONAL TRACK RECORD & ROLES",
         title: "Production-proven",
         titleItalic: "development experience.",
         subtitle: "A chronicle of the organizations, national open-source initiatives, and mission-critical infrastructures where I have built, migrated, and deployed software.",

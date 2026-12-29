@@ -214,26 +214,10 @@
       if (typeof val === "string") el.textContent = val;
     });
 
-    document.querySelectorAll(".hero-proof-item[data-i18n]").forEach((el) => {
-      const text = el.textContent || "";
-      const colonIdx = text.indexOf(":");
-      if (colonIdx > 0) {
-        const label = document.createElement("strong");
-        label.className = "hero-proof-label";
-        label.textContent = text.slice(0, colonIdx + 1);
-        el.textContent = "";
-        el.append(label, document.createTextNode(text.slice(colonIdx + 1)));
-      }
-    });
-
-    const cliInput = document.getElementById("cli-input");
-    if (cliInput) cliInput.placeholder = t.hero.terminal.placeholder;
-
     const langLabel = document.getElementById("lang-toggle-label");
     if (langLabel) langLabel.textContent = currentLang.toUpperCase();
 
-    renderHeroMetrics(t);
-    renderMarquee(t);
+    renderHeroRoles(t);
     renderArchitectureSection(t);
     renderExperienceSection(t);
     renderHorizontalShowcase(t);
@@ -241,35 +225,11 @@
     renderArsenalSection(t);
   }
 
-  function renderHeroMetrics(t) {
-    const container = document.getElementById("hero-metrics-grid");
-    if (!container) return;
-    container.innerHTML = t.hero.metrics
-      .map(
-        (m) => `
-      <div class="metric-item">
-        <span class="metric-value">${m.value}</span>
-        <span class="metric-label">${m.label}</span>
-        <span class="metric-sub">${m.sub}</span>
-      </div>
-    `
-      )
-      .join("");
-  }
-
-  function renderMarquee(t) {
-    const track = document.getElementById("marquee-track");
-    if (!track) return;
-    const items = [...t.marquee, ...t.marquee];
-    track.innerHTML = items
-      .map(
-        (item) => `
-      <div class="marquee-item">
-        <span>${item}</span>
-        <span class="marquee-sep">✦</span>
-      </div>
-    `
-      )
+  function renderHeroRoles(t) {
+    const container = document.getElementById("hero-roles-strip");
+    if (!container || !Array.isArray(t.hero.roles)) return;
+    container.innerHTML = t.hero.roles
+      .map((role) => `<span class="hero-role-tag">${role}</span>`)
       .join("");
   }
 
@@ -721,138 +681,6 @@
   /* ========================================================================
      7. INTERACTIVE HERO CLI TERMINAL
      ======================================================================== */
-  function initCliTerminal() {
-    const bodyEl = document.getElementById("cli-body");
-    const inputEl = document.getElementById("cli-input");
-    const formEl = document.getElementById("cli-form");
-    if (!bodyEl || !inputEl || !formEl) return;
-
-    function printLine(html) {
-      const div = document.createElement("div");
-      div.className = "cli-output-line";
-      div.innerHTML = html;
-      bodyEl.appendChild(div);
-      bodyEl.scrollTop = bodyEl.scrollHeight;
-    }
-
-    function executeCommand(rawCmd) {
-      const cmd = rawCmd.trim().toLowerCase();
-      if (!cmd) return;
-
-      printLine(`<span class="cmd-prompt">marcos@rojdev:~$</span> ${rawCmd}`);
-
-      switch (cmd) {
-        case "help":
-          printLine(
-            `<span class="cmd-cyan">Comandos disponibles / Available commands:</span><br>` +
-              `· <span class="cmd-accent">whoami</span>     → Perfil profesional & rol actual<br>` +
-              `· <span class="cmd-accent">experience</span> → Historial laboral (Corpoeureka, Portuguesa Unida, CompuPlaza, ACICA, Alcaldía)<br>` +
-              `· <span class="cmd-accent">projects</span>   → Listar sistemas & contribuciones Open Source<br>` +
-              `· <span class="cmd-accent">odoo</span>       → Desarrollo en Odoo ERP (v16 a v19)<br>` +
-              `· <span class="cmd-accent">portuguesa</span> → Inspeccionar arquitectura DDD de Portuguesa Unida<br>` +
-              `· <span class="cmd-accent">stack</span>      → Ver arquitectura de 4 capas (Proxmox → Ubuntu Server → Odoo)<br>` +
-              `· <span class="cmd-accent">contact</span>    → Datos de contacto directo<br>` +
-              `· <span class="cmd-accent">clear</span>      → Limpiar consola`
-          );
-          break;
-
-        case "whoami":
-          printLine(
-            `<span class="cmd-accent">Marcos Martínez (@rojdev)</span> — Desarrollador de Software & Desarrollador Odoo.<br>` +
-              `<span class="cmd-muted">Actual:</span> Desarrollador de Software y Odoo (<span class="cmd-cyan">v16 a v19</span>) en <span class="cmd-cyan">Corpoeureka</span>.<br>` +
-              `<span class="cmd-muted">Stack:</span> Odoo v16–v19, Laravel 12, Bun/Hono (DDD), React 19, Node.js SMB2, Proxmox VE, Ubuntu Server & Docker.`
-          );
-          break;
-
-        case "experience":
-          printLine(
-            `<span class="cmd-cyan">[01] Corpoeureka (Actual)</span> — Desarrollador de Software & Odoo ERP (v16 a v19, Facturación Fiscal, Jaspersoft)<br>` +
-              `<span class="cmd-cyan">[02] Portuguesa Unida & SOS Venezuela</span> — Open Source Contributor (Clean Architecture + DDD en 11 capas, MapLibre GL, Scrapers Python)<br>` +
-              `<span class="cmd-cyan">[03] CompuPlaza Online (Ene 2026)</span> — Infraestructura Linux & Despliegue en Producción (VPS Ubuntu 24.04, LAMP PHP 8.3/Apache mpm_prefork, Certbot HTTPS, UFW, compuplazaonline.com)<br>` +
-              `<span class="cmd-cyan">[04] ACICA (Grupo ACICA · Tedoin · Sutecon)</span> — Coordinador TI & Full Stack / Backend (Clúster 2 nodos Docker/Ubuntu, Control Ventas Laravel 12 + MinIO, API Publicidad SMB2 para Odoo)<br>` +
-              `<span class="cmd-cyan">[05] Alcaldía del Municipio Páez</span> — Software Developer & SysAdmin (SACWAN Quasar, Bot Python, SIA Indicadores)`
-          );
-          break;
-
-        case "projects":
-          printLine(
-            DATA.projects
-              .map(
-                (p) =>
-                  `· <span class="cmd-accent">${p.code}</span> ${p[currentLang].title} ${
-                    p.isPrivate ? '<span class="cmd-muted">[Privado]</span>' : '<span class="cmd-cyan">[Open Source]</span>'
-                  }`
-              )
-              .join("<br>")
-          );
-          break;
-
-        case "odoo":
-          printLine(
-            `<span class="cmd-accent">ODOO ERP DEVELOPMENT (v16, v17, v18 & v19):</span><br>` +
-              `✓ Desarrollo de módulos y addons personalizados (Python, ORM, OWL Framework)<br>` +
-              `✓ Migración técnica de módulos desde Odoo v16 hasta v19<br>` +
-              `✓ Integración de facturación digital en Venezuela vía REST/SOAP<br>` +
-              `✓ Formatos de factura en forma libre con Jaspersoft Studio y QWeb<br>` +
-              `✓ Autor de <span class="cmd-cyan">Odoo Debug Pro (Manifest V3)</span>`
-          );
-          break;
-
-        case "portuguesa":
-          openProjectModal("portuguesa-unida");
-          printLine(`<span class="cmd-cyan">Abriendo plano arquitectónico de Portuguesa Unida (Clean Architecture + DDD & MapLibre GL)...</span>`);
-          break;
-
-        case "stack":
-          printLine(
-            `<span class="cmd-cyan">TIER 04:</span> Odoo v16–v19 · Laravel 12 · Bun/Hono DDD · React 19 · Vue 3<br>` +
-              `<span class="cmd-cyan">TIER 03:</span> Docker Compose · PostgreSQL 17 · MinIO S3 · Redis<br>` +
-              `<span class="cmd-cyan">TIER 02:</span> Ubuntu Server LTS · NGINX · Apache · SSL · Systemd<br>` +
-              `<span class="cmd-cyan">TIER 01:</span> Proxmox VE Bare-Metal Hypervisor · KVM / LXC`
-          );
-          break;
-
-        case "contact":
-          printLine(
-            `📧 Email: <a href="mailto:marcos.rojdev@gmail.com" class="cmd-accent">marcos.rojdev@gmail.com</a><br>` +
-              `💼 LinkedIn: <a href="https://www.linkedin.com/in/marcos-martinez-rojdev/" target="_blank" class="cmd-cyan">linkedin.com/in/marcos-martinez-rojdev</a><br>` +
-              `🐙 GitHub: <a href="https://github.com/rojdev" target="_blank" class="cmd-cyan">github.com/rojdev</a>`
-          );
-          break;
-
-        case "clear":
-          bodyEl.innerHTML = "";
-          break;
-
-        default:
-          printLine(
-            `<span class="cmd-muted">Comando no reconocido: '${rawCmd}'. Escribe <span class="cmd-accent">help</span> para ver las opciones.</span>`
-          );
-      }
-    }
-
-    printLine(
-      `<span class="cmd-prompt">marcos@rojdev-ubuntu:~$</span> systemctl status rojdev-architecture.service<br>` +
-        `<span class="cmd-cyan">● rojdev-architecture.service</span> - Enterprise Backend, Odoo ERP (v16–v19) & Ubuntu Server Stack<br>` +
-        `   Loaded: loaded (/etc/systemd/system/rojdev.service; <span class="cmd-prompt">enabled</span>)<br>` +
-        `   Active: <span class="cmd-prompt">active (running)</span> · Role: <span class="cmd-accent">SOFTWARE & ODOO DEVELOPER</span><br>` +
-        `   Stack : Odoo v16–v19 · Laravel 12 · Bun/Hono DDD · Docker · Proxmox VE · Ubuntu Server`
-    );
-
-    formEl.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const val = inputEl.value;
-      inputEl.value = "";
-      executeCommand(val);
-    });
-
-    document.querySelectorAll("[data-cli-cmd]").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        executeCommand(chip.getAttribute("data-cli-cmd"));
-      });
-    });
-  }
-
   /* ========================================================================
      8. GSAP + SCROLLTRIGGER + LENIS SMOOTH SCROLL & NATIVE PARALLAX FALLBACKS
      ======================================================================== */
@@ -1304,7 +1132,6 @@
     initThemeToggle();
     renderAllContent();
     initTopologyCanvas();
-    initCliTerminal();
     initUIControls();
     initModalsAndCommandPalette();
     initArsenalVisibilityLifecycle();
